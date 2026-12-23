@@ -81,3 +81,16 @@ Read on 23 December 2026. All 21 reference products were covered.
 - **Administration:** Notifications, Integrations, Settings
 
 **Dashboard order:** KPIs, live map with route panel, performance, driver and fleet status, upcoming and exceptions, activity, quick actions.
+
+## Addendum: later phases (23 December 2026)
+
+The "Final sidebar" above was the Phase 1 proposal; the built one is in `components/layout/nav-config.ts`.
+A short further look at proof of delivery, dispatch and field-sales tools used these vendor pages, whose
+claims were not independently checked:
+
+- https://onfleet.com/proof-of-delivery
+- https://onfleet.com/assignment-and-dispatching
+- https://support.onfleet.com/hc/en-us/articles/9382652814228
+- https://spotio.com/compare
+- https://www.g2.com/compare/badger-maps-vs-repsly
+- https://www.capterra.com/compare/148607-212159/Badger-Maps-vs-Repsly
