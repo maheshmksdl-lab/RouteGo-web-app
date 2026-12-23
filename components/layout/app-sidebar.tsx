@@ -4,13 +4,12 @@ import type { ReactElement } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronsLeft, ChevronsRight, X } from "lucide-react";
-import { toast } from "sonner";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useStoredState } from "@/hooks/use-stored-state";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "./app-logo";
-import { NAV_GROUPS, type NavItem } from "./nav-config";
+import { activeNav, NAV_GROUPS, type NavItem } from "./nav-config";
 import { useShell } from "./shell-context";
 
 const NONE: string[] = [];
@@ -26,8 +25,7 @@ function SideTip({ show, label, children }: { show: boolean; label: string; chil
 }
 
 function NavRow({ item, collapsed, onNavigate }: { item: NavItem; collapsed: boolean; onNavigate?: () => void }) {
-  const pathname = usePathname();
-  const active = item.ready && (pathname === item.href || pathname.startsWith(`${item.href}/`));
+  const active = activeNav(usePathname())?.item.href === item.href;
   const Icon = item.icon;
   const cls = cn(
     "group relative flex items-center rounded-lg text-[13.5px] leading-5 transition-colors focus-visible:-outline-offset-2",
@@ -36,25 +34,12 @@ function NavRow({ item, collapsed, onNavigate }: { item: NavItem; collapsed: boo
       ? cn("bg-brand-10 font-semibold text-ink", !collapsed && "before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-signal")
       : "text-ink-body hover:bg-brand-10 hover:text-ink",
   );
-  const body = (
-    <>
-      <Icon size={18} aria-hidden className={cn("shrink-0", active ? "text-brand" : "text-ink-muted group-hover:text-ink")} />
-      <span className={collapsed ? "sr-only" : "truncate"}>{item.label}</span>
-      {!item.ready && !collapsed && <span className="ml-auto shrink-0 rounded bg-muted px-1 text-[10px] leading-4 font-medium text-ink-muted">Soon</span>}
-    </>
-  );
-
   return (
-    <SideTip show={collapsed} label={item.ready ? item.label : `${item.label} (soon)`}>
-      {item.ready ? (
-        <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={cls}>
-          {body}
-        </Link>
-      ) : (
-        <button type="button" className={cls} onClick={() => toast(`${item.label} is coming in a later phase`, { description: item.summary })}>
-          {body}
-        </button>
-      )}
+    <SideTip show={collapsed} label={item.label}>
+      <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={cls}>
+        <Icon size={18} aria-hidden className={cn("shrink-0", active ? "text-brand" : "text-ink-muted group-hover:text-ink")} />
+        <span className={collapsed ? "sr-only" : "truncate"}>{item.label}</span>
+      </Link>
     </SideTip>
   );
 }

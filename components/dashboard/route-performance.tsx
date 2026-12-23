@@ -5,7 +5,7 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Too
 import { Card, CardHeader, Empty, Segmented } from "@/components/shared/ui";
 import { useShell } from "@/components/layout/shell-context";
 import type { ResolvedRange } from "@/lib/date-range";
-import { daysAgo, formatDuration, shortDate } from "@/lib/format";
+import { daysAgo, formatDuration, formatKm, shortDate } from "@/lib/format";
 import { before, inRange, mean, percentChange, sum, trendDays } from "@/lib/metrics";
 import type { DayStat, Operations } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -73,7 +73,7 @@ export function RoutePerformance({ ops, range }: { ops: Operations; range: Resol
       <dl className="grid grid-cols-2 gap-px border-y border-line bg-line md:grid-cols-5">
         <Metric label="On-time completion" value={`${onTime.toFixed(1)}%`} delta={onTime - mean(prev, "onTimePct")} unit=" pts" />
         <Metric label="Avg route duration" value={formatDuration(mean(now, "avgDurationMin"))} delta={percentChange(mean(now, "avgDurationMin"), mean(prev, "avgDurationMin"))} unit="%" lowerIsBetter />
-        <Metric label="Avg distance" value={`${mean(now, "avgDistanceKm").toFixed(1)} km`} delta={percentChange(mean(now, "avgDistanceKm"), mean(prev, "avgDistanceKm"))} unit="%" lowerIsBetter />
+        <Metric label="Avg distance" value={formatKm(mean(now, "avgDistanceKm"))} delta={percentChange(mean(now, "avgDistanceKm"), mean(prev, "avgDistanceKm"))} unit="%" lowerIsBetter />
         <Metric label="Route efficiency" value={`${efficiency.toFixed(1)}%`} delta={efficiency - mean(prev, "efficiencyPct")} unit=" pts" />
         <div className="col-span-2 bg-card md:col-span-1">
           <Metric label="Delayed routes" value={String(sum(now, "delayed"))} delta={percentChange(sum(now, "delayed"), sum(prev, "delayed"))} unit="%" lowerIsBetter />

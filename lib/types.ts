@@ -47,6 +47,8 @@ export interface Driver {
 }
 
 export interface Vehicle {
+  /** Rated payload; falls back to the model's figure. */
+  capacityKg?: number;
   id: string;
   reg: string;
   model: string;

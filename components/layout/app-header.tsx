@@ -1,14 +1,16 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
+import { crumbs } from "./nav-config";
+import Link from "next/link";
 import { useState } from "react";
 import { Bell, Building2, Check, ChevronDown, CircleQuestionMark, Menu, Moon, PanelLeft, RotateCcw, Search, Sun, UserRound, X } from "lucide-react";
-import { toast } from "sonner";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useHydrated } from "@/hooks/use-hydrated";
-import { useOperations } from "@/hooks/use-operations";
-import { useStoredState } from "@/hooks/use-stored-state";
+import { Confirm } from "@/components/planning/ui";
+import { put, useDb } from "@/hooks/use-db";
+import { noticesOf, wanted } from "@/lib/db/notifications";
 import { useTheme } from "@/hooks/use-theme";
-import { formatAgo } from "@/lib/format";
 import { CURRENT_USER, WORKSPACES } from "@/lib/mock-data/workspaces";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./app-logo";
@@ -16,7 +18,6 @@ import { GlobalSearch } from "./global-search";
 import { useShell } from "./shell-context";
 
 const tool = "relative inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-body transition-colors hover:bg-brand-10 hover:text-ink data-[state=open]:bg-brand-10";
-const NONE: string[] = [];
 
 function WorkspaceSelect() {
   const { workspaceId, setWorkspaceId } = useShell();
@@ -49,47 +50,45 @@ function WorkspaceSelect() {
 }
 
 function NotificationsMenu() {
-  const { workspaceId, showOnMap } = useShell();
-  const { data } = useOperations(workspaceId);
-  const [seen, setSeen] = useStoredState<string[]>("evoq-routego:notifications-seen", NONE);
-  const list = (data?.activities ?? []).filter((a) => a.kind === "delay" || a.kind === "vehicle" || a.kind === "assignment").map((a) => ({ ...a, key: `${workspaceId}:${a.id}` }));
-  const unread = list.filter((n) => !seen.includes(n.key)).length;
+  const db = useDb();
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const list = hydrated && db.data ? wanted(noticesOf(db.data, db.settings), db.settings) : [];
+  const unread = list.filter((n) => !n.read);
+  const mark = (ids: string[]) => db.commit(ids.map((id) => put("read", { id })));
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label={unread ? `Notifications (${unread} unread)` : "Notifications"} className={tool}>
+      <DropdownMenuTrigger aria-label={unread.length ? `Notifications (${unread.length} unread)` : "Notifications"} className={tool}>
         <Bell size={19} aria-hidden />
-        {unread > 0 && (
+        {unread.length > 0 && (
           <span aria-hidden className="absolute top-0.5 right-0.5 min-w-4 rounded-full bg-[#c4320a] px-1 text-[10px] leading-4 font-semibold text-white">
-            {unread}
+            {unread.length > 99 ? "99+" : unread.length}
           </span>
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[min(340px,calc(100vw-24px))] rounded-xl p-0">
         <div className="flex items-center justify-between px-4 py-3">
           <span className="text-[14px] font-semibold text-ink">Notifications</span>
-          <button type="button" disabled={!unread} onClick={() => setSeen([...seen, ...list.map((n) => n.key)])} className="rounded text-[12px] font-medium text-brand disabled:text-ink-faint">
+          <button type="button" disabled={!unread.length} onClick={() => mark(unread.map((n) => n.id))} className="rounded text-[12px] font-medium text-brand disabled:text-ink-faint">
             Mark all as read
           </button>
         </div>
         <DropdownMenuSeparator className="my-0" />
-        {list.map((n) => (
-          <DropdownMenuItem
-            key={n.key}
-            className="items-start gap-2.5 rounded-none px-4 py-2.5"
-            onSelect={() => {
-              if (!seen.includes(n.key)) setSeen([...seen, n.key]);
-              const route = n.detail.match(/RT-[A-Z]{3}-\d+/)?.[0];
-              if (route) showOnMap("route", route);
-            }}
-          >
-            <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", seen.includes(n.key) ? "bg-transparent" : "bg-brand")} />
-            <span>
+        {list.slice(0, 6).map((n) => (
+          <DropdownMenuItem key={n.id} className="items-start gap-2.5 rounded-none px-4 py-2.5" onSelect={() => { if (!n.read) mark([n.id]); router.push(n.href); }}>
+            <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.read ? "bg-transparent" : "bg-brand")} />
+            <span className="min-w-0">
               <span className="block text-[13px] font-medium text-ink">{n.title}</span>
-              <span className="block text-[12px] text-ink-muted">{n.detail}</span>
-              <span className="block text-[11px] text-ink-faint">{formatAgo(n.minutesAgo)}</span>
+              <span className="block truncate text-[12px] text-ink-muted">{n.detail}</span>
+              <span className="block text-[11px] text-ink-faint">{n.category}</span>
             </span>
           </DropdownMenuItem>
         ))}
+        {!list.length && <p className="px-4 py-3 text-[12.5px] text-ink-muted">Nothing to show.</p>}
+        <DropdownMenuSeparator className="my-0" />
+        <DropdownMenuItem className="justify-center rounded-none py-2.5 text-[12.5px] font-semibold text-brand" onSelect={() => router.push("/notifications")}>
+          View all notifications
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -120,7 +119,17 @@ function HelpMenu() {
 
 function AccountMenu() {
   const { theme, toggle } = useTheme();
+  const router = useRouter();
+  const [resetting, setResetting] = useState(false);
+  const reset = () => {
+    for (const store of [localStorage, sessionStorage]) {
+      Object.keys(store).filter((k) => k.startsWith("evoq-routego:")).forEach((k) => store.removeItem(k));
+    }
+    location.reload();
+  };
   return (
+    <>
+    <Confirm open={resetting} onClose={() => setResetting(false)} onConfirm={reset} title="Reset all demo data?" description="Every record you added or changed, in all workspaces, and your settings are deleted from this browser." action="Reset data" />
     <DropdownMenu>
       <DropdownMenuTrigger aria-label={`Account menu for ${CURRENT_USER.name}`} className="inline-flex shrink-0 items-center gap-2 rounded-lg p-0.5 hover:bg-brand-10 sm:pr-1.5">
         <span aria-hidden className="inline-flex size-8 items-center justify-center rounded-full bg-brand-tint text-[12px] font-semibold text-brand-depth">
@@ -138,24 +147,18 @@ function AccountMenu() {
           <span className="block text-[12px] font-normal text-ink-muted">{CURRENT_USER.role} · Demo account</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => toast("My profile is coming in a later phase")}>
-          <UserRound aria-hidden /> My profile
+        <DropdownMenuItem onSelect={() => router.push("/settings/users")}>
+          <UserRound aria-hidden /> User accounts
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={toggle}>
           {theme === "dark" ? <Sun aria-hidden /> : <Moon aria-hidden />} {theme === "dark" ? "Light theme" : "Dark theme"}
         </DropdownMenuItem>
-        <DropdownMenuItem
-          onSelect={() => {
-            for (const store of [localStorage, sessionStorage]) {
-              Object.keys(store).filter((k) => k.startsWith("evoq-routego:")).forEach((k) => store.removeItem(k));
-            }
-            location.reload();
-          }}
-        >
-          <RotateCcw aria-hidden /> Reset demo preferences
+        <DropdownMenuItem onSelect={() => setResetting(true)}>
+          <RotateCcw aria-hidden /> Reset demo data
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    </>
   );
 }
 
@@ -163,6 +166,8 @@ export function AppHeader() {
   const { setDrawerOpen, toggleCollapsed, collapsed } = useShell();
   const { theme, toggle } = useTheme();
   const [mobileSearch, setMobileSearch] = useState(false);
+  const pathname = usePathname();
+  const trail = crumbs(pathname);
 
   return (
     <header className="fixed top-0 right-0 left-0 z-30 flex h-[60px] items-center gap-2 border-b border-line bg-card px-3 sm:gap-3 sm:px-5 lg:left-[var(--sidebar-w)] lg:h-[var(--header-h)] lg:px-6 lg:transition-[left] lg:duration-200 lg:group-data-[sidebar=collapsed]/shell:left-[var(--sidebar-w-collapsed)]">
@@ -173,7 +178,16 @@ export function AppHeader() {
         <PanelLeft size={19} aria-hidden />
       </button>
       <LogoMark className="size-8 lg:hidden" />
-      <span className="hidden text-[15px] font-semibold text-ink xl:block">Dashboard</span>
+      <nav aria-label="Breadcrumb" className="hidden min-w-0 shrink-0 xl:block">
+        <ol className="flex items-center gap-1.5 text-[13px] whitespace-nowrap text-ink-muted">
+          {trail.map((c, i) => (
+            <li key={i} className="flex items-center gap-1.5">
+              {i > 0 && <span aria-hidden>/</span>}
+              {"href" in c && c.href ? <Link href={c.href} className="hover:text-ink hover:underline">{c.label}</Link> : <span aria-current={i === trail.length - 1 ? "page" : undefined} className={i === trail.length - 1 ? "font-semibold text-ink" : undefined}>{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <GlobalSearch className="mx-auto hidden w-full max-w-[440px] flex-1 md:block" />
       <div className="flex-1 md:hidden" />

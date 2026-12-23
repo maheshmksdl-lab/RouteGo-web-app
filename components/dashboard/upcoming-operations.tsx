@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { Badge, Card, CardHeader, Empty, Segmented } from "@/components/shared/ui";
 import { useShell, type MapFocus } from "@/components/layout/shell-context";
-import { formatClock } from "@/lib/format";
+import { formatClock, formatKm } from "@/lib/format";
 import type { Operations } from "@/lib/types";
 
 export type UpcomingTab = "routes" | "deliveries" | "delayed" | "drivers" | "tasks";
@@ -23,7 +23,7 @@ function rowsFor(ops: Operations, tab: UpcomingTab, done: string[]): Row[] {
     return ops.routes
       .filter((r) => r.status === "pending")
       .sort((a, b) => a.startMin - b.startMin)
-      .map((r) => ({ key: r.id, title: `${r.id} · ${r.name}`, detail: `${driver(r.driverId)} · ${r.stops.length} stops · ${r.distanceKm} km`, end: formatClock(r.startMin), target: ["route", r.id] }));
+      .map((r) => ({ key: r.id, title: `${r.id} · ${r.name}`, detail: `${driver(r.driverId)} · ${r.stops.length} stops · ${formatKm(r.distanceKm)}`, end: formatClock(r.startMin), target: ["route", r.id] }));
   if (tab === "deliveries")
     return ops.routes
       .filter((r) => r.status !== "completed")

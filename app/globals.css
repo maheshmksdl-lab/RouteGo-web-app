@@ -305,3 +305,9 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printed reports: content only. */
+@media print {
+  header, aside, [data-sonner-toaster] { display: none !important; }
+  main { margin: 0 !important; padding: 0 !important; }
+}

@@ -1,22 +1,31 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
+import { DASHBOARD_ROUTE } from "@/lib/routes";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import { useDb } from "@/hooks/use-db";
 import { useOperations } from "@/hooks/use-operations";
-import { searchOperations } from "@/lib/search";
+import { searchAll } from "@/lib/db/search";
 import { cn } from "@/lib/utils";
 import { useShell } from "./shell-context";
 
-/** Header search over routes, drivers, vehicles, customers and field reps. A result opens on the map. */
+/**
+ * Header search over every record type. On the Dashboard, today's routes, drivers
+ * and vehicles are shown on its map; everything else opens its own page.
+ */
 export function GlobalSearch({ autoFocus, onDone, className }: { autoFocus?: boolean; onDone?: () => void; className?: string }) {
   const { workspaceId, showOnMap } = useShell();
-  const { data } = useOperations(workspaceId);
+  const { data: ops } = useOperations(workspaceId);
+  const { data } = useDb();
+  const router = useRouter();
+  const pathname = usePathname();
   const ref = useRef<HTMLInputElement>(null);
   const listId = useId();
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const results = useMemo(() => (data ? searchOperations(data, value) : []), [data, value]);
+  const results = useMemo(() => (data ? searchAll(data, value) : []), [data, value]);
   const show = open && value.trim().length > 0;
 
   useEffect(() => {
@@ -39,7 +48,9 @@ export function GlobalSearch({ autoFocus, onDone, className }: { autoFocus?: boo
   const pick = (i: number) => {
     const hit = results[i];
     if (!hit) return;
-    showOnMap(hit.kind, hit.id);
+    const onMap = pathname === DASHBOARD_ROUTE && ((hit.kind === "route" && ops?.routes.some((r) => r.id === hit.id)) || (hit.kind === "driver" && ops?.drivers.some((d) => d.id === hit.id && d.routeId)) || (hit.kind === "vehicle" && ops?.routes.some((r) => r.vehicleId === hit.id && r.status !== "completed")));
+    if (onMap) showOnMap(hit.kind as "route" | "driver" | "vehicle", hit.id);
+    else router.push(hit.href);
     setValue("");
     setOpen(false);
     ref.current?.blur();
@@ -56,8 +67,8 @@ export function GlobalSearch({ autoFocus, onDone, className }: { autoFocus?: boo
         aria-expanded={show}
         aria-controls={listId}
         aria-activedescendant={show && results.length ? `${listId}-${active}` : undefined}
-        aria-label="Search routes, drivers, vehicles and customers"
-        placeholder="Search routes, drivers, vehicles…"
+        aria-label="Search routes, drivers, vehicles, customers, deliveries, locations and tasks"
+        placeholder="Search routes, customers, deliveries…"
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
@@ -93,7 +104,7 @@ export function GlobalSearch({ autoFocus, onDone, className }: { autoFocus?: boo
                 onClick={() => pick(i)}
                 className={cn("flex w-full items-center gap-3 px-3 py-2 text-left text-[13px] hover:bg-brand-surface", i === active && "bg-brand-surface")}
               >
-                <span className="w-16 shrink-0 text-[10px] font-semibold tracking-wide text-brand uppercase">{r.kind === "stop" ? "Customer" : r.kind}</span>
+                <span className="w-16 shrink-0 text-[10px] font-semibold tracking-wide text-brand uppercase">{r.kind}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium text-ink">{r.title}</span>
                   <span className="block truncate text-[12px] text-ink-muted">{r.detail}</span>

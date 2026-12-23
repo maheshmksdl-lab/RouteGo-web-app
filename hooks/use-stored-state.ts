@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { toast } from "sonner";
 
 /**
- * A small value kept in browser storage (preferences only — never project data),
+ * A small value kept in browser storage (preferences and the demo's plan edits),
  * shared live between every component that reads the same key. Storage can be
  * unavailable (private mode, blocked site data); the default value is used then.
  */
@@ -67,7 +68,8 @@ export function useStoredState<T>(key: string, fallback: T, area: Area = "local"
       try {
         storage(area)?.setItem(key, JSON.stringify(next));
       } catch {
-        // Storage unavailable: keep the value for this page view only.
+        // Storage unavailable or full: say so, or the change would vanish unnoticed.
+        toast.error("Couldn't save in this browser", { description: "Storage is full or blocked. Remove photos or reset data in Settings." });
         cache.set(`${area}:${key}`, { raw: JSON.stringify(next), value: next });
       }
       emit();

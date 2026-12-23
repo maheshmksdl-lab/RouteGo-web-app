@@ -2,12 +2,13 @@
 
 import L from "leaflet";
 import { useEffect, useRef } from "react";
-import { formatClock } from "@/lib/format";
+import { formatClock, formatKm } from "@/lib/format";
+import { esc, markerIcon, TILES, type Basemap } from "@/lib/map";
 import { ROUTE_META } from "@/lib/route-meta";
 import type { MapFocus } from "@/components/layout/shell-context";
 import type { Operations, Route, RouteStatus } from "@/lib/types";
 
-export type Basemap = "muted" | "street" | "satellite";
+export type { Basemap };
 export type LayerKey = "routes" | "vehicles" | "drivers" | "stops" | "depot" | "territories";
 
 export interface MapApi {
@@ -29,25 +30,10 @@ export interface MapCanvasProps {
   onReady: (api: MapApi) => void;
 }
 
-const OSM = { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap contributors" };
-
-/** Keyless tile sources. "muted" and dark mode are CSS filters over OpenStreetMap. */
-const TILES: Record<Basemap, { url: string; attribution: string; className?: string }> = {
-  muted: { ...OSM, className: "tiles-muted" },
-  street: { ...OSM, className: "tiles-street" },
-  satellite: { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", attribution: "Imagery © Esri" },
-};
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
 const ICONS = {
   truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
   depot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12M9 21v-8h6v8"/></svg>',
 };
-
-function icon(html: string, color: string, size: number, extra = "") {
-  return L.divIcon({ className: `rg-marker ${extra}`, html: `<span style="position:absolute;inset:0;border-radius:inherit;background:${color}"></span><span style="position:relative;display:flex">${html}</span>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] });
-}
 
 /** Point `t` (0–1) of the way along a path. */
 function along(path: [number, number][], t: number): [number, number] {
@@ -138,7 +124,7 @@ export default function MapCanvas(props: MapCanvasProps) {
       const selected = selectedRouteId === r.id;
       points.push(...r.path);
       const { driver, reg } = vehicleLabel(ops, r);
-      const summary = `<b>${r.id}</b> · ${meta.label}<br>${esc(r.name)}<br>${esc(driver)} · ${esc(reg)}<br>${r.distanceKm} km · ${r.stops.length} stops${r.delayMin ? `<br>Running ${r.delayMin} min late` : ""}`;
+      const summary = `<b>${r.id}</b> · ${meta.label}<br>${esc(r.name)}<br>${esc(driver)} · ${esc(reg)}<br>${formatKm(r.distanceKm)} · ${r.stops.length} stops${r.delayMin ? `<br>Running ${r.delayMin} min late` : ""}`;
       if (layers.routes) {
         if (selected) L.polyline(r.path, { color: "#ffffff", weight: 9, opacity: 0.9, interactive: false }).addTo(group);
         L.polyline(r.path, { color: meta.color, weight: selected ? 5 : 3.5, opacity: faded ? 0.25 : 0.9, dashArray: meta.dash })
@@ -157,20 +143,20 @@ export default function MapCanvas(props: MapCanvasProps) {
       }
       if (selected) {
         const end = r.path[r.path.length - 1];
-        L.marker(r.path[0], { icon: icon("S", "#14213d", 22) }).bindTooltip("Start").addTo(group);
-        L.marker(end, { icon: icon("E", "var(--signal)", 22), zIndexOffset: 500 }).bindTooltip("End").addTo(group);
+        L.marker(r.path[0], { icon: markerIcon("S", "#14213d", 22) }).bindTooltip("Start").addTo(group);
+        L.marker(end, { icon: markerIcon("E", "var(--signal)", 22), zIndexOffset: 500 }).bindTooltip("End").addTo(group);
       }
     });
 
     if (layers.depot) {
-      L.marker([ops.depot.lat, ops.depot.lng], { icon: icon(ICONS.depot, "#14213d", 30, "rg-marker-square"), title: ops.depot.name })
+      L.marker([ops.depot.lat, ops.depot.lng], { icon: markerIcon(ICONS.depot, "#14213d", 30, "rg-marker-square"), title: ops.depot.name })
         .bindPopup(`<b>${esc(ops.depot.name)}</b><br>Start point for all routes`)
         .addTo(group);
     }
     if (layers.drivers) {
       ops.reps.forEach((p) => {
         points.push([p.lat, p.lng]);
-        const marker = L.marker([p.lat, p.lng], { icon: icon(p.name.split(" ").map((w) => w[0]).join(""), "#7c3aed", 26), title: `${p.name} (field rep)` })
+        const marker = L.marker([p.lat, p.lng], { icon: markerIcon(p.name.split(" ").map((w) => w[0]).join(""), "#7c3aed", 26), title: `${p.name} (field rep)` })
           .bindPopup(`<b>${esc(p.name)}</b> · Field rep<br>${esc(p.activity)}<br>${p.visitsDone} of ${p.visitsPlanned} visits done`)
           .addTo(group);
         markers.current.set(`rep:${p.id}`, marker);
@@ -196,12 +182,12 @@ export default function MapCanvas(props: MapCanvasProps) {
         .forEach((r) => {
           const { driver, reg } = vehicleLabel(ops, r);
           const at = along(r.path, progress[r.id] ?? r.progress);
-          const key = `${r.vehicleId}:${r.status}`;
+          const key = `${r.vehicleId}:${r.status}:${r.id}`;
           live.add(key);
           let marker = vehicleMarkers.current.get(key);
           const popup = `<b>${esc(reg)}</b><br>Driver: ${esc(driver)}<br>${r.id} · ${ROUTE_META[r.status].label}<br>${Math.round((progress[r.id] ?? r.progress) * 100)}% of route done`;
           if (!marker) {
-            marker = L.marker(at, { icon: icon(ICONS.truck, ROUTE_META[r.status].color, 30), title: `${reg} · ${driver}`, zIndexOffset: 1000 }).bindPopup(popup).on("click", () => select.current(r.id));
+            marker = L.marker(at, { icon: markerIcon(ICONS.truck, ROUTE_META[r.status].color, 30), title: `${reg} · ${driver}`, zIndexOffset: 1000 }).bindPopup(popup).on("click", () => select.current(r.id));
             marker.addTo(group);
             vehicleMarkers.current.set(key, marker);
           } else {
