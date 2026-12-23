@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── RouteGo tokens ──────────────────────────────────────────────────
+   EVOQ RouteGo palette, "Midnight Signal": navy #14213D marks actions,
+   links and navigation; signal orange #FF7A1A is the accent, always with
+   navy text on it. In the dark theme navy becomes the surface family and
+   orange takes over as the action colour. Status and chart colours are kept
+   separate from the brand and checked for colour-blind separation. */
+:root {
+  --brand-depth: #14213d;
+  --brand: #14213d;
+  --brand-press: #0b1327;
+  --brand-soft: #b8c2d8;
+  --brand-tint: #e8ecf5;
+  --brand-surface: #f3f5fa;
+  --brand-10: rgb(20 33 61 / 0.08);
+  --signal: #ff7a1a;
+  --signal-press: #f26a05;
+  --signal-foreground: #14213d;
+  --signal-text: #c2500a;
+
+  --route-active: #2563eb;
+  --route-completed: #12a150;
+  --route-delayed: #b91c1c;
+  --route-pending: #667085;
+
+  --series-completed: #2f6db5;
+  --series-pending: #ea580c;
+  --chart-grid: #edf0f3;
+
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --warning: #b54708;
+  --warning-bg: #fff6e5;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --info: #175cd3;
+  --info-bg: #eff6ff;
+  --neutral-fg: #475467;
+  --neutral-bg: #f2f4f7;
+
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 72px;
+  --header-h: 64px;
+
+  --ink: #161c2b;
+  --ink-body: #343c4f;
+  --ink-muted: #4a5d7e;
+  --ink-faint: #98a2b3;
+  --border-color: #e4e7ef;
+  --border-soft: #eef0f5;
+  --bg-page: #f7f8fb;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
+  --pop-shadow: 0 12px 40px rgb(16 24 40 / 0.14);
+
+  --background: var(--bg-page);
+  --foreground: var(--ink);
+  --card: var(--bg-card);
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--neutral-bg);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--brand-surface);
+  --accent-foreground: var(--ink);
+  --destructive: #dc2626;
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--brand);
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --brand-depth: #ffe3cc;
+  --brand: #ff8f3d;
+  --brand-press: #ffab6e;
+  --brand-soft: #7a4520;
+  --brand-tint: #35251f;
+  --brand-surface: #211f2a;
+  --brand-10: rgb(255 143 61 / 0.14);
+  --signal: #ff8f3d;
+  --signal-press: #ffab6e;
+  --signal-text: #ff8f3d;
+
+  --route-active: #4c8dff;
+  --route-completed: #0f9f74;
+  --route-delayed: #e5484d;
+  --route-pending: #98a2b3;
+
+  --series-completed: #4c8dff;
+  --series-pending: #e0661f;
+  --chart-grid: #232f47;
+
+  --success: #4ade80;
+  --success-bg: #0f2e22;
+  --warning: #fbbf5c;
+  --warning-bg: #33260f;
+  --danger: #ff8a80;
+  --danger-bg: #3a1c1c;
+  --info: #7cb0ff;
+  --info-bg: #132a47;
+  --neutral-fg: #b9c2cf;
+  --neutral-bg: #1c2640;
+
+  --ink: #eef1f8;
+  --ink-body: #c8d0e0;
+  --ink-muted: #94a1bb;
+  --ink-faint: #667391;
+  --border-color: #263250;
+  --border-soft: #1e2942;
+  --bg-page: #0b1120;
+  --bg-card: #121a2e;
+  --bg-sidebar: #0e1628;
+  --card-shadow: none;
+  --pop-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+
+  --popover: #17213a;
+  --primary-foreground: #14213d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-brand-depth: var(--brand-depth);
+  --color-brand: var(--brand);
+  --color-brand-press: var(--brand-press);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-10: var(--brand-10);
+  --color-signal: var(--signal);
+  --color-signal-press: var(--signal-press);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-signal-text: var(--signal-text);
+
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--border-color);
+  --color-line-soft: var(--border-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-sidebar: var(--bg-sidebar);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.6);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: var(--pop-shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--bg-page);
+    color: var(--ink-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+  }
+}
+
+.app-content {
+  padding-top: 60px;
+}
+@media (min-width: 1024px) {
+  .app-content {
+    padding-top: var(--header-h);
+    margin-left: var(--sidebar-w);
+  }
+  [data-sidebar="collapsed"] .app-content {
+    margin-left: var(--sidebar-w-collapsed);
+  }
+}
+
+/* ── Map ─────────────────────────────────────────────────────────── */
+.leaflet-container {
+  font-family: inherit;
+  background: var(--neutral-bg);
+}
+.tiles-muted {
+  filter: grayscale(0.85) brightness(1.04) contrast(0.92);
+}
+.dark .tiles-muted {
+  filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9);
+}
+.dark .tiles-street {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-tooltip {
+  background: var(--popover);
+  color: var(--ink-body);
+  box-shadow: var(--pop-shadow);
+}
+.leaflet-tooltip {
+  border-color: var(--border-color);
+}
+.leaflet-tooltip::before {
+  display: none;
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 12.5px;
+  line-height: 18px;
+  min-width: 170px;
+}
+.leaflet-popup-content b {
+  color: var(--ink);
+}
+.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--brand);
+}
+.rg-marker {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgb(16 24 40 / 0.35);
+  transition: transform 0.15s;
+}
+.rg-marker:hover {
+  z-index: 10000 !important;
+}
+.rg-marker svg {
+  width: 15px;
+  height: 15px;
+}
+.rg-marker-square {
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
