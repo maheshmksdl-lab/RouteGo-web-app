@@ -27,14 +27,14 @@ export function KpiGrid({ ops, range, actions }: { ops: Operations; range: Resol
   const roster = (k: "totalDrivers" | "totalVehicles") => ({ value: today[k], previous: h[range.start + 1][k], trend: series(k), compare: `since ${range.length === 1 ? "yesterday" : "period start"}` });
 
   const kpis: Kpi[] = [
-    { key: "total", label: "Total Routes", icon: Route, ...total("totalRoutes"), action: "Show all routes on the map", onSelect: () => actions.showRoutes(["active", "delayed", "completed", "pending"]) },
-    { key: "active", label: "Active Routes (now)", icon: Navigation, ...live("activeRoutes"), action: "Show routes on the road", onSelect: () => actions.showRoutes(["active", "delayed"]) },
-    { key: "completed", label: "Completed Routes", icon: CircleCheckBig, ...total("completed"), action: "Show completed routes", onSelect: () => actions.showRoutes(["completed"]) },
-    { key: "pending", label: "Pending Routes", icon: Clock3, ...total("pending"), lowerIsBetter: true, action: "Show pending routes", onSelect: () => actions.showRoutes(["pending"]) },
-    { key: "drivers", label: "Total Drivers", icon: UsersRound, ...roster("totalDrivers"), action: "Show all drivers", onSelect: () => actions.showDrivers("all") },
-    { key: "activeDrivers", label: "Active Drivers (now)", icon: UserRoundCheck, ...live("activeDrivers"), action: "Show drivers on route", onSelect: () => actions.showDrivers("on-route") },
-    { key: "vehicles", label: "Total Vehicles", icon: Truck, ...roster("totalVehicles"), action: "Show vehicle status", onSelect: actions.showVehicles },
-    { key: "deliveries", label: "Deliveries Completed", icon: PackageCheck, ...total("deliveries"), action: "Show route performance", onSelect: actions.showPerformance },
+    { key: "total", label: "Total routes", icon: Route, ...total("totalRoutes"), action: "Show all routes on the map", onSelect: () => actions.showRoutes(["active", "delayed", "completed", "pending"]) },
+    { key: "active", label: "Active routes (now)", icon: Navigation, ...live("activeRoutes"), action: "Show routes on the road", onSelect: () => actions.showRoutes(["active", "delayed"]) },
+    { key: "completed", label: "Completed routes", icon: CircleCheckBig, ...total("completed"), action: "Show completed routes", onSelect: () => actions.showRoutes(["completed"]) },
+    { key: "pending", label: "Pending routes", icon: Clock3, ...total("pending"), lowerIsBetter: true, action: "Show pending routes", onSelect: () => actions.showRoutes(["pending"]) },
+    { key: "drivers", label: "Total drivers", icon: UsersRound, ...roster("totalDrivers"), action: "Show all drivers", onSelect: () => actions.showDrivers("all") },
+    { key: "activeDrivers", label: "Active drivers (now)", icon: UserRoundCheck, ...live("activeDrivers"), action: "Show drivers on route", onSelect: () => actions.showDrivers("on-route") },
+    { key: "vehicles", label: "Total vehicles", icon: Truck, ...roster("totalVehicles"), action: "Show vehicle status", onSelect: actions.showVehicles },
+    { key: "deliveries", label: "Deliveries completed", icon: PackageCheck, ...total("deliveries"), action: "Show route performance", onSelect: actions.showPerformance },
   ];
 
   return (

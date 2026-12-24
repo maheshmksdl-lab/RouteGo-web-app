@@ -8,10 +8,10 @@ import type { ActivityKind, Operations } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const KIND: Record<ActivityKind, { icon: LucideIcon; cls: string; label: string }> = {
-  route: { icon: Route, cls: "bg-brand-tint text-brand", label: "Route" },
+  route: { icon: Route, cls: "bg-brand-tint text-brand-depth", label: "Route" },
   assignment: { icon: UserPlus, cls: "bg-[var(--info-bg)] text-[var(--info)]", label: "Assignment" },
   delivery: { icon: PackageCheck, cls: "bg-[var(--success-bg)] text-success", label: "Delivery" },
-  optimization: { icon: Sparkles, cls: "bg-brand-tint text-brand", label: "Optimization" },
+  optimization: { icon: Sparkles, cls: "bg-brand-tint text-brand-depth", label: "Optimization" },
   vehicle: { icon: Truck, cls: "bg-[var(--warning-bg)] text-warning", label: "Vehicle" },
   delay: { icon: TriangleAlert, cls: "bg-[var(--danger-bg)] text-danger", label: "Delay" },
 };
@@ -24,7 +24,7 @@ export function RecentActivity({ ops }: { ops: Operations }) {
   return (
     <Card label="Recent activity">
       <CardHeader
-        title="Recent Activity"
+        title="Recent activity"
         action={<Segmented label="Filter activity" value={filter} onChange={setFilter} options={[{ value: "all", label: "All" }, { value: "alerts", label: "Alerts" }, { value: "deliveries", label: "Deliveries" }]} />}
       />
       <ol className="max-h-[360px] overflow-y-auto border-t border-line py-1 scrollbar-thin">

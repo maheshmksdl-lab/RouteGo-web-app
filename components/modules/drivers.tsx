@@ -86,7 +86,7 @@ function Avatar({ d, size = "size-7" }: { d: DriverRec; size?: string }) {
     // eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote asset
     <img src={d.photo} alt="" className={`${size} shrink-0 rounded-full object-cover`} />
   ) : (
-    <span aria-hidden className={`${size} inline-flex shrink-0 items-center justify-center rounded-full bg-brand-tint text-[11px] font-semibold text-brand`}>{d.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+    <span aria-hidden className={`${size} inline-flex shrink-0 items-center justify-center rounded-full bg-brand-tint text-[11px] font-semibold text-brand-depth`}>{d.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
   );
 }
 
@@ -261,7 +261,7 @@ function Performance({ db }: { db: Db }) {
     { key: "success", label: "Delivery success", value: (r) => r.p.successPct ?? -1, cell: (r) => pct(r.p.successPct) },
   ];
   return (
-    <Page title="Driver Performance" subtitle="Calculated from routes and deliveries." actions={<><BackLink href="/drivers">Drivers</BackLink><Pick label="Period" className="w-40" value={days} onChange={setDays} options={[{ value: "7", label: "Last 7 days" }, { value: "30", label: "Last 30 days" }, { value: "", label: "All time" }]} /></>}>
+    <Page title="Driver performance" subtitle="Calculated from routes and deliveries." actions={<><BackLink href="/drivers">Drivers</BackLink><Pick label="Period" className="w-40" value={days} onChange={setDays} options={[{ value: "7", label: "Last 7 days" }, { value: "30", label: "Last 30 days" }, { value: "", label: "All time" }]} /></>}>
       <StatGrid>
         <IconStat icon={RouteIcon} label="Total routes" value={sum((r) => r.p.total)} />
         <IconStat icon={CircleCheck} label="Completed routes" value={sum((r) => r.p.completed)} />
@@ -284,7 +284,7 @@ function AvailabilityBoard({ db }: { db: Db }) {
   const router = useRouter();
   const days = Array.from({ length: 7 }, (_, i) => dayFrom(i));
   return (
-    <Page title="Driver Availability" subtitle="Today's status and routes booked for the week." actions={<BackLink href="/drivers">Drivers</BackLink>}>
+    <Page title="Driver availability" subtitle="Today's status and routes booked for the week." actions={<BackLink href="/drivers">Drivers</BackLink>}>
       <StatGrid>
         {["on-route", "available", "break", "off-duty"].map((s) => (
           <IconStat key={s} icon={CircleCheck} label={words(s)} value={db.data.drivers.filter((d) => driverState(db, d) === s).length} />
@@ -306,7 +306,7 @@ function AvailabilityBoard({ db }: { db: Db }) {
                 <td className="px-3 py-1.5"><Pick label={`Availability of ${d.name}`} className="w-36" value={d.availability} onChange={(v) => saveAvailability(db, d, v as Availability)} options={options(AVAILABILITY)} /></td>
                 {days.map((day) => {
                   const n = db.data.routes.filter((r) => r.driverId === d.id && r.date === day && r.status !== "cancelled").length;
-                  return <td key={day} className="px-2 py-2 text-center">{n ? <span className="inline-block min-w-6 rounded bg-brand-10 px-1.5 font-semibold text-brand">{n}</span> : <span className="text-ink-muted">–</span>}</td>;
+                  return <td key={day} className="px-2 py-2 text-center">{n ? <span className="inline-block min-w-6 rounded bg-brand-10 px-1.5 font-semibold text-brand-depth">{n}</span> : <span className="text-ink-muted">–</span>}</td>;
                 })}
               </tr>
             ))}

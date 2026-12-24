@@ -33,7 +33,7 @@ export function KpiCard({ kpi }: { kpi: Kpi }) {
       className="group flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-card p-3.5 text-left shadow-card transition hover:-translate-y-0.5 hover:border-brand-soft hover:shadow-pop sm:p-4"
     >
       <span className="flex items-center gap-2.5">
-        <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand">
+        <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-depth">
           <Icon size={17} />
         </span>
         <span className="min-w-0 text-[12.5px] leading-4 font-medium text-ink-body">{kpi.label}</span>

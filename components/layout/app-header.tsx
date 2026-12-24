@@ -26,7 +26,7 @@ function WorkspaceSelect() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger aria-label={`Workspace: ${current.name}, ${current.region}`} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-line px-2.5 text-left hover:bg-brand-10">
-        <Building2 size={16} aria-hidden className="text-brand" />
+        <Building2 size={16} aria-hidden className="text-brand-depth" />
         <span className="hidden sm:block">
           <span className="block text-[12.5px] leading-4 font-semibold text-ink">{current.name}</span>
           <span className="block text-[11px] leading-4 text-ink-muted">{current.region}</span>
@@ -61,7 +61,7 @@ function NotificationsMenu() {
       <DropdownMenuTrigger aria-label={unread.length ? `Notifications (${unread.length} unread)` : "Notifications"} className={tool}>
         <Bell size={19} aria-hidden />
         {unread.length > 0 && (
-          <span aria-hidden className="absolute top-0.5 right-0.5 min-w-4 rounded-full bg-[#c4320a] px-1 text-[10px] leading-4 font-semibold text-white">
+          <span aria-hidden className="absolute top-0.5 right-0.5 min-w-4 rounded-full bg-[#991b1b] px-1 text-[10px] leading-4 font-semibold text-white">
             {unread.length > 99 ? "99+" : unread.length}
           </span>
         )}
@@ -69,7 +69,7 @@ function NotificationsMenu() {
       <DropdownMenuContent align="end" className="w-[min(340px,calc(100vw-24px))] rounded-xl p-0">
         <div className="flex items-center justify-between px-4 py-3">
           <span className="text-[14px] font-semibold text-ink">Notifications</span>
-          <button type="button" disabled={!unread.length} onClick={() => mark(unread.map((n) => n.id))} className="rounded text-[12px] font-medium text-brand disabled:text-ink-faint">
+          <button type="button" disabled={!unread.length} onClick={() => mark(unread.map((n) => n.id))} className="rounded text-[12px] font-medium text-brand-depth disabled:text-ink-faint">
             Mark all as read
           </button>
         </div>
@@ -86,7 +86,7 @@ function NotificationsMenu() {
         ))}
         {!list.length && <p className="px-4 py-3 text-[12.5px] text-ink-muted">Nothing to show.</p>}
         <DropdownMenuSeparator className="my-0" />
-        <DropdownMenuItem className="justify-center rounded-none py-2.5 text-[12.5px] font-semibold text-brand" onSelect={() => router.push("/notifications")}>
+        <DropdownMenuItem className="justify-center rounded-none py-2.5 text-[12.5px] font-semibold text-brand-depth" onSelect={() => router.push("/notifications")}>
           View all notifications
         </DropdownMenuItem>
       </DropdownMenuContent>

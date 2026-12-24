@@ -6,12 +6,12 @@ import type { PlanRoute, PlanStatus, Priority, StopType } from "./types";
 export const PLAN_STATUSES: PlanStatus[] = ["draft", "scheduled", "in-progress", "delayed", "completed", "cancelled"];
 
 export const PLAN_META: Record<PlanStatus, { label: string; tone: Tone; color: string; dash?: string }> = {
-  draft: { label: "Draft", tone: "warning", color: "#b45309", dash: "4 6" },
+  draft: { label: "Draft", tone: "warning", color: "#174ea6", dash: "4 6" },
   scheduled: { ...ROUTE_META.pending, label: "Scheduled", tone: "neutral" },
   "in-progress": { ...ROUTE_META.active, label: "In progress" },
   delayed: ROUTE_META.delayed,
   completed: ROUTE_META.completed,
-  cancelled: { label: "Cancelled", tone: "neutral", color: "#98a2b3", dash: "1 6" },
+  cancelled: { label: "Cancelled", tone: "neutral", color: "#9ba8b7", dash: "1 6" },
 };
 
 export const PRIORITIES: Priority[] = ["low", "normal", "high", "urgent"];
@@ -100,6 +100,9 @@ export function routeMetrics(r: PlanRoute, { road = true, minPerKm = MIN_PER_KM,
     road: road && hasRoadPath(r),
   };
 }
+
+/** Index of the next or in-progress stop on a running route, or -1. */
+export const nextStopIndex = (r: Pick<PlanRoute, "status" | "stops">) => (r.status === "in-progress" || r.status === "delayed" ? r.stops.findIndex((s) => s.status !== "completed") : -1);
 
 export function progressOf(r: PlanRoute) {
   const done = r.stops.filter((s) => s.status === "completed").length;

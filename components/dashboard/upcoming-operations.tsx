@@ -59,7 +59,7 @@ export function UpcomingOperations({ ops }: { ops: Operations }) {
 
   return (
     <Card label="Upcoming and pending operations">
-      <CardHeader title="Upcoming & Pending" subtitle="Today's queue" />
+      <CardHeader title="Upcoming & pending" subtitle="Today's queue" />
       <div className="px-4 pb-3 sm:px-5">
         <Segmented label="Queue" value={tab} onChange={setTab} options={TABS.map((t) => ({ ...t, count: rowsFor(ops, t.value, done).length }))} />
       </div>
@@ -103,7 +103,7 @@ export function UpcomingOperations({ ops }: { ops: Operations }) {
       </ul>
       {rows.length === 0 && <Empty>Nothing waiting here.</Empty>}
       {tab === "tasks" && done.length > 0 && (
-        <button type="button" onClick={() => setDone([])} className="w-full px-5 py-2.5 text-left text-[12px] font-medium text-brand">
+        <button type="button" onClick={() => setDone([])} className="w-full px-5 py-2.5 text-left text-[12px] font-medium text-brand-depth">
           Undo {done.length} completed
         </button>
       )}

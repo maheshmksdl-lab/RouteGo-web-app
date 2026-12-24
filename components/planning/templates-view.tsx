@@ -64,7 +64,7 @@ export function TemplatesView({ plan }: { plan: Planning }) {
 
   return (
     <Page
-      title="Route Templates"
+      title="Route templates"
       subtitle="Reusable stop lists for routes you run again and again."
       actions={
         <button type="button" className={signalButton} onClick={() => setEditing({ id: plan.nextId("template"), name: "", start: { name: depot.name, lat: depot.lat, lng: depot.lng }, end: null, stops: [], createdOn: isoDate(new Date()) })}>

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 export const button = "inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line bg-card px-3 text-[12.5px] font-semibold whitespace-nowrap text-ink hover:border-brand-soft hover:bg-brand-surface disabled:pointer-events-none disabled:opacity-50";
 export const primaryButton = cn(button, "border-brand bg-brand text-primary-foreground hover:border-brand-press hover:bg-brand-press");
-export const signalButton = cn(button, "border-signal bg-signal text-signal-foreground hover:border-signal-press hover:bg-signal-press");
+export const signalButton = primaryButton;
 export const dangerButton = cn(button, "text-danger hover:border-danger hover:bg-[var(--danger-bg)]");
 export const iconButton = "inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-body hover:bg-brand-10 hover:text-ink disabled:pointer-events-none disabled:opacity-35";
 export const input = "h-9 w-full min-w-0 rounded-lg border border-line bg-card px-3 text-[13px] text-ink outline-none placeholder:text-ink-muted focus:border-brand focus:ring-3 focus:ring-brand-10 aria-invalid:border-danger";
@@ -134,7 +134,7 @@ export function Confirm({ open, onClose, onConfirm, title, description, action }
         </button>
         <button
           type="button"
-          className={cn(button, "border-[#b42318] bg-[#b42318] text-white hover:bg-[#912018]")}
+          className={cn(button, "border-[#991b1b] bg-[#991b1b] text-white hover:bg-[#7f1d1d]")}
           onClick={() => {
             onConfirm();
             onClose();
@@ -190,5 +190,5 @@ export function PlanningGate({ children }: { children: (plan: Planning) => React
 }
 
 export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn("font-semibold text-brand hover:underline", className)} {...props} />;
+  return <Link className={cn("font-semibold text-brand-depth hover:underline", className)} {...props} />;
 }

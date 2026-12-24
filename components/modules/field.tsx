@@ -219,7 +219,7 @@ function VisitList({ db, history }: { db: Db; history?: boolean }) {
   const upcoming = db.data.visits.filter((v) => v.status === "scheduled" && v.date >= dayFrom(0)).length;
   return (
     <Page
-      title={history ? "Visit History" : "Field Visits"} subtitle={history ? "Completed and cancelled visits." : "Plan and track customer visits."}
+      title={history ? "Visit history" : "Field visits"} subtitle={history ? "Completed and cancelled visits." : "Plan and track customer visits."}
       actions={<><TextLink href={history ? "/visits" : "/visits/history"} className={button}>{history ? "All visits" : "History"}</TextLink><TextLink href="/visits/calendar" className={button}>Calendar</TextLink><AddLink href="/visits/new">Schedule visit</AddLink></>}
     >
       {!history && (
@@ -245,7 +245,7 @@ function VisitCalendar({ db }: { db: Db }) {
   const visits = db.data.visits.filter((v) => (!rep || v.repId === rep) && v.status !== "cancelled");
   const list = visits.filter((v) => v.date === day).sort((a, b) => a.startMin - b.startMin);
   return (
-    <Page title="Visit Calendar" subtitle="Choose a day to see its visits." actions={<><Pick label="Representative" className="w-48" value={rep} onChange={setRep} options={[{ value: "", label: "All representatives" }, ...repOptions(db)]} /><BackLink href="/visits">Visits</BackLink><AddLink href={`/visits/new?date=${day < dayFrom(0) ? dayFrom(1) : day}`}>Schedule visit</AddLink></>}>
+    <Page title="Visit calendar" subtitle="Choose a day to see its visits." actions={<><Pick label="Representative" className="w-48" value={rep} onChange={setRep} options={[{ value: "", label: "All representatives" }, ...repOptions(db)]} /><BackLink href="/visits">Visits</BackLink><AddLink href={`/visits/new?date=${day < dayFrom(0) ? dayFrom(1) : day}`}>Schedule visit</AddLink></>}>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <MonthCalendar selected={day} onDay={setDay} events={visits.map((v) => ({ date: v.date, label: customerName(db, v.customerId) }))} />
         <Panel title={dateText(day)} subtitle={`${list.length} visit(s)`}>
@@ -329,7 +329,7 @@ function Activities({ db }: { db: Db }) {
     saved("Activity logged");
   };
   return (
-    <Page title="Field Activities" subtitle="Meetings, site visits, sales and follow-ups." actions={<button type="button" className={primaryButton} onClick={() => setAdding({ type: "Visit note", customerId: "", repId: "", date: dayFrom(0), summary: "" })}>Log activity</button>}>
+    <Page title="Field activities" subtitle="Meetings, site visits, sales and follow-ups." actions={<button type="button" className={primaryButton} onClick={() => setAdding({ type: "Visit note", customerId: "", repId: "", date: dayFrom(0), summary: "" })}>Log activity</button>}>
       <div className="flex flex-wrap gap-2">
         <Pick label="Activity type" className="w-full sm:w-48" value={type} onChange={setType} options={[{ value: "", label: "All types" }, ...choose(ACTIVITY_TYPES)]} />
         <Pick label="Representative" className="w-full sm:w-48" value={rep} onChange={setRep} options={[{ value: "", label: "All representatives" }, ...repOptions(db)]} />
@@ -346,7 +346,7 @@ function Activities({ db }: { db: Db }) {
           ))}
           {!list.length && <li className="py-6 text-center text-[13px] text-ink-muted">No activity matches.</li>}
         </ol>
-        {list.length > shown && <button type="button" className="px-5 pb-4 text-[12px] font-semibold text-brand" onClick={() => setShown(shown + 20)}>Show more</button>}
+        {list.length > shown && <button type="button" className="px-5 pb-4 text-[12px] font-semibold text-brand-depth" onClick={() => setShown(shown + 20)}>Show more</button>}
       </Panel>
       <FormModal title="Log activity" description="Add a meeting, visit note or follow-up." initial={adding} onClose={() => setAdding(null)} onSave={save}
         fields={[

@@ -125,7 +125,7 @@ export function OperationsMap({
       className={cn("scroll-mt-20 overflow-hidden", expanded && "fixed inset-0 z-[60] flex flex-col overflow-y-auto rounded-none")}
     >
       <CardHeader
-        title="Live Operations Map"
+        title="Live operations map"
         subtitle={
           <>
             <span className="mr-1.5 inline-block rounded bg-[var(--warning-bg)] px-1.5 font-semibold text-warning">Demo data</span>
@@ -135,7 +135,7 @@ export function OperationsMap({
         action={
           <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <MapSearch ops={ops} onPick={showOnMap} />
-            <button type="button" onClick={() => onSimulateChange(!simulate)} aria-pressed={simulate} className={cn(toolButton, simulate && "border-brand bg-brand-10 text-brand")}>
+            <button type="button" onClick={() => onSimulateChange(!simulate)} aria-pressed={simulate} className={cn(toolButton, simulate && "border-brand bg-brand-10 text-brand-depth")}>
               {simulate ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
               Simulate movement
             </button>
@@ -236,7 +236,7 @@ export function OperationsMap({
           <div className="flex items-center justify-between px-4 pt-2.5 pb-1.5">
             <span className="text-[12px] font-semibold text-ink">Routes ({list.length})</span>
             {selectedId && (
-              <button type="button" onClick={() => select(null)} className="inline-flex items-center gap-1 rounded text-[12px] font-medium text-brand">
+              <button type="button" onClick={() => select(null)} className="inline-flex items-center gap-1 rounded text-[12px] font-medium text-brand-depth">
                 <X size={12} aria-hidden /> Clear selection
               </button>
             )}
@@ -281,9 +281,9 @@ export function OperationsMap({
 
       <ul aria-label="Map legend" className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line px-4 py-2.5 text-[11.5px] text-ink-muted sm:px-5">
         <li><span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-full bg-[var(--route-active)]" />Vehicle &amp; driver</li>
-        <li><span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-full bg-[#7c3aed]" />Field rep</li>
+        <li><span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-full bg-[#174ea6]" />Field rep</li>
         <li><span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-full border-2 border-[var(--route-active)]" />Customer stop (filled = delivered)</li>
-        <li><span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-sm bg-[#14213d] dark:bg-[#64748b]" />Depot</li>
+        <li><span aria-hidden className="mr-1.5 inline-block size-2.5 rounded-sm bg-[#1f2430] dark:bg-[#5f6b7a]" />Depot</li>
         <li>Select a route to see its start (S) and end (E)</li>
       </ul>
     </Card>

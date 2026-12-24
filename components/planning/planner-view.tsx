@@ -111,7 +111,7 @@ export function PlannerView({ plan, source }: { plan: Planning; source: PlannerS
 
   return (
     <Page
-      title="Route Planning"
+      title="Route planning"
       subtitle={route.id ? `Editing ${route.id}` : "New route, not saved yet"}
       actions={
         <>

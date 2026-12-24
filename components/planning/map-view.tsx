@@ -35,7 +35,7 @@ export function MapView({ plan, initialId }: { plan: Planning; initialId: string
     });
 
   return (
-    <Page title="Map View" subtitle="Route geography for one day. Select a route to highlight its path.">
+    <Page title="Map view" subtitle="Route geography for one day. Select a route to highlight its path.">
       <div className="flex flex-wrap items-center gap-2">
         <input type="date" aria-label="Filter by date" className={cn(input, "w-40")} value={date} onChange={(e) => e.target.value && (setDate(e.target.value), setPicked(null))} />
         <RouteFilters plan={plan} value={filters} onChange={setFilters} />

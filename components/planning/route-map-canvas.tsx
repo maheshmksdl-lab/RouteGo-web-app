@@ -13,7 +13,7 @@ export interface MapRoute {
   path: [number, number][];
   start: LatLng & { name: string };
   end: (LatLng & { name: string }) | null;
-  stops: (LatLng & { label: string; color?: string; done?: boolean })[];
+  stops: (LatLng & { label: string; color?: string; done?: boolean; next?: boolean })[];
 }
 
 export interface RouteMapProps {
@@ -80,7 +80,7 @@ export default function RouteMapCanvas({ routes, basemap, selectedId, onSelect, 
     );
     people?.forEach((p) => L.marker([p.lat, p.lng], { icon: markerIcon(esc(p.short), p.color, 28), title: p.label, zIndexOffset: 600 }).bindPopup(esc(p.label)).addTo(group));
     customers?.forEach((c) =>
-      L.circleMarker([c.lat, c.lng], { radius: 4, color: "#7c3aed", weight: 1.5, fillColor: "#ffffff", fillOpacity: 1, bubblingMouseEvents: false })
+      L.circleMarker([c.lat, c.lng], { radius: 4, color: "#174ea6", weight: 1.5, fillColor: "#ffffff", fillOpacity: 1, bubblingMouseEvents: false })
         .bindTooltip(esc(c.name))
         .on("click", () => handlers.current.onPickCustomer?.(c.id))
         .addTo(group),
@@ -90,27 +90,29 @@ export default function RouteMapCanvas({ routes, basemap, selectedId, onSelect, 
       const selected = selectedId === r.id;
       const faded = Boolean(selectedId) && !selected;
       if (r.path.length > 1) {
-        if (selected) L.polyline(r.path, { color: "#ffffff", weight: 9, opacity: 0.9, interactive: false }).addTo(group);
+        if (selected) L.polyline(r.path, { color: r.color === "var(--route-active)" ? "var(--route-casing)" : "var(--bg-card)", weight: 9, opacity: 0.9, interactive: false }).addTo(group);
         L.polyline(r.path, { color: r.color, weight: selected ? 5 : 3.5, opacity: faded ? 0.2 : 0.9, dashArray: r.dash, bubblingMouseEvents: false })
           .bindTooltip(esc(r.label), { sticky: true })
           .on("click", () => handlers.current.onSelect?.(r.id))
           .addTo(group);
       }
       if (faded) return;
-      L.marker([r.start.lat, r.start.lng], { icon: markerIcon("S", "#14213d", 24, "rg-marker-square"), title: `Start: ${r.start.name}` }).bindTooltip(esc(`Start: ${r.start.name}`)).addTo(group);
+      L.marker([r.start.lat, r.start.lng], { icon: markerIcon("S", "#1f2430", 24, "rg-marker-square"), title: `Start: ${r.start.name}` }).bindTooltip(esc(`Start: ${r.start.name}`)).addTo(group);
       if (r.end) {
-        const icon = markerIcon("E", "var(--signal)", 24);
+        const icon = markerIcon("E", "#174ea6", 24);
         // Ending on the last stop: sit beside it so its number stays readable.
         const last = r.stops.at(-1);
         if (last && last.lat === r.end.lat && last.lng === r.end.lng) icon.options.iconAnchor = [-6, 26];
         L.marker([r.end.lat, r.end.lng], { icon, title: `End: ${r.end.name}`, zIndexOffset: 400 }).bindTooltip(esc(`End: ${r.end.name}`)).addTo(group);
       }
-      r.stops.forEach((s, i) =>
-        L.marker([s.lat, s.lng], { icon: markerIcon(String(i + 1), s.color ?? r.color, routes.length > 1 && !selected ? 20 : 24), title: `Stop ${i + 1}: ${s.label}` })
-          .bindPopup(`<b>${i + 1}. ${esc(s.label)}</b><br>${esc(r.label)}`)
+      r.stops.forEach((s, i) => {
+        const solo = selected || routes.length === 1;
+        const size = s.next && solo ? 32 : solo ? 24 : 20;
+        L.marker([s.lat, s.lng], { icon: markerIcon(String(i + 1), s.next ? "var(--signal)" : (s.color ?? r.color), size, s.next ? "rg-marker-next" : ""), title: `${s.next ? "Next stop" : `Stop ${i + 1}`}: ${s.label}`, zIndexOffset: s.next ? 500 : 0 })
+          .bindPopup(`<b>${i + 1}. ${esc(s.label)}</b><br>${esc(r.label)}${s.next ? "<br>Next stop" : ""}`)
           .on("click", () => handlers.current.onSelect?.(r.id))
-          .addTo(group),
-      );
+          .addTo(group);
+      });
     });
   }, [routes, selectedId, customers, areas, people]);
 

@@ -28,7 +28,7 @@ export const knownPlaces = (db: Db) => [
 ];
 /** Routes with a stop within 150 m of a point. */
 export const routesNear = (db: Db, p: LatLng) => db.data.routes.filter((r) => r.stops.some((s) => legKm(s, p) < 0.15)).sort((a, b) => b.date.localeCompare(a.date));
-export const pin = (id: string, name: string, p: LatLng) => ({ id, label: name, color: "#14213d", path: [] as [number, number][], start: { lat: p.lat, lng: p.lng, name }, end: null, stops: [] });
+export const pin = (id: string, name: string, p: LatLng) => ({ id, label: name, color: "#1a73e8", path: [] as [number, number][], start: { lat: p.lat, lng: p.lng, name }, end: null, stops: [] });
 
 /** The territory whose centre is nearest. */
 const nearestTerritory = (db: Db, p: LatLng) => [...db.data.territories].sort((a, b) => legKm(a, p) - legKm(b, p))[0]?.id ?? "";

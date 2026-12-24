@@ -115,7 +115,7 @@ export function StopList({ stops, arrivals, onChange, onEdit }: { stops: PlanSto
         <li
           key={s.id}
           data-stop-index={i}
-          className={cn("rounded-lg border bg-card", drag?.from === i ? "border-brand opacity-60" : drag?.over === i ? "border-signal ring-2 ring-signal/40" : "border-line")}
+          className={cn("rounded-lg border bg-card", drag?.from === i ? "border-brand opacity-60" : drag?.over === i ? "border-brand ring-2 ring-brand/40" : "border-line")}
         >
           <div className="flex items-center gap-1 py-1 pr-1">
             <button

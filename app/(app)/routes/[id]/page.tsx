@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DetailsScreen } from "@/components/planning/screens";
 
-export const metadata: Metadata = { title: "Route Details" };
+export const metadata: Metadata = { title: "Route details" };
 
 export default async function RouteDetailsPage({ params }: PageProps<"/routes/[id]">) {
   const { id } = await params;

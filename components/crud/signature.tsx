@@ -12,7 +12,7 @@ export function SignaturePad({ onChange }: { onChange: (data: string) => void })
     const c = ctx();
     c.lineWidth = 2;
     c.lineCap = "round";
-    c.strokeStyle = "#14213d";
+    c.strokeStyle = "#1f2430";
   }, []);
   const at = (e: React.PointerEvent) => {
     const r = canvas.current!.getBoundingClientRect();

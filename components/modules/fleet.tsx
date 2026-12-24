@@ -38,7 +38,7 @@ export function FleetDashboardScreen() {
     const alerts = vehicleAlerts(db);
     const week = db.data.routes.filter((r) => r.date > dayFrom(-7) && r.date <= dayFrom(0) && r.status !== "draft" && r.status !== "cancelled");
     return (
-      <Page title="Fleet Dashboard" subtitle="Vehicle availability, utilisation and upkeep." actions={<AddLink href="/vehicles/new">Add vehicle</AddLink>}>
+      <Page title="Fleet dashboard" subtitle="Vehicle availability, utilisation and upkeep." actions={<AddLink href="/vehicles/new">Add vehicle</AddLink>}>
         <StatGrid>
           <IconStat icon={Truck} label="Total vehicles" value={list.length} href="/vehicles" />
           <IconStat icon={CircleCheck} label="Active (in service)" value={inService} />
@@ -290,7 +290,7 @@ function MaintenanceList({ db }: { db: Db }) {
     { key: "vendor", label: "Workshop", value: (m) => m.vendor || "—" },
   ];
   return (
-    <Page title="Vehicle Maintenance" subtitle="Work in progress takes the vehicle off the road." actions={<><BackLink href="/vehicles">Vehicles</BackLink><button type="button" className={primaryButton} onClick={() => setEditing({ vehicleId: "", type: "Periodic service", date: dayFrom(0), status: "scheduled", cost: 0, vendor: "", notes: "" })}>Add record</button></>}>
+    <Page title="Vehicle maintenance" subtitle="Work in progress takes the vehicle off the road." actions={<><BackLink href="/vehicles">Vehicles</BackLink><button type="button" className={primaryButton} onClick={() => setEditing({ vehicleId: "", type: "Periodic service", date: dayFrom(0), status: "scheduled", cost: 0, vendor: "", notes: "" })}>Add record</button></>}>
       <DataTable
         name="maintenance records" rows={db.data.maintenance} columns={columns} rowKey={(m) => m.id} date={(m) => m.date} initialSort={{ key: "date", dir: -1 }} onOpen={(m) => setEditing({ ...m })}
         filters={[

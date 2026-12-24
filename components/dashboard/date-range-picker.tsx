@@ -23,7 +23,7 @@ export function DateRangePicker() {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-card px-3 text-[13px] font-medium text-ink hover:bg-brand-10">
-        <CalendarDays size={16} aria-hidden className="text-brand" />
+        <CalendarDays size={16} aria-hidden className="text-brand-depth" />
         <span className="sr-only">Date range:</span>
         {resolveRange(range).label}
         <ChevronDown size={14} aria-hidden className="text-ink-muted" />

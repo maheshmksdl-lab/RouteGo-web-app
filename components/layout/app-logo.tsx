@@ -14,8 +14,8 @@ export function AppLogo({ compact }: { compact?: boolean }) {
       <LogoMark />
       {!compact && (
         <span className="leading-none">
-          <span className="block text-[19px] font-bold tracking-[-0.02em] text-ink">
-            Route<span className="text-signal-text">Go</span>
+          <span className="block font-heading text-[19px] font-extrabold tracking-[-0.02em] text-ink">
+            Route<span className="text-brand-depth">Go</span>
           </span>
           <span className="mt-1 block text-[9.5px] font-semibold tracking-[0.2em] text-ink-muted">BY EVOQ</span>
         </span>

@@ -68,7 +68,7 @@ export function TripsView({ plan }: { plan: Planning }) {
   const sortBy = (key: string) => (setSort({ key, dir: sort.key === key ? -sort.dir : 1 }), setPage(0));
 
   return (
-    <Page title="Trip Management" subtitle="Scheduled, ongoing and past trips. Drafts are not trips yet.">
+    <Page title="Trip management" subtitle="Scheduled, ongoing and past trips. Drafts are not trips yet.">
       <div className="flex flex-wrap items-center gap-2">
         <input type="search" aria-label="Search trips" placeholder="Search trip, route, driver, vehicle…" className={cn(input, "w-full sm:w-72")} value={query} onChange={(e) => (setQuery(e.target.value), setPage(0))} />
         <input type="date" aria-label="Filter by trip date" className={cn(input, "w-40")} value={when} onChange={(e) => (setWhen(e.target.value), setPage(0))} />

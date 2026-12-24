@@ -5,59 +5,63 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ── RouteGo tokens ──────────────────────────────────────────────────
-   EVOQ RouteGo palette, "Midnight Signal": navy #14213D marks actions,
-   links and navigation; signal orange #FF7A1A is the accent, always with
-   navy text on it. In the dark theme navy becomes the surface family and
-   orange takes over as the action colour. Status and chart colours are kept
-   separate from the brand and checked for colour-blind separation. */
+   RouteGo design system, "option F": map-style blues with amber for the
+   next stop, on EVOQ neutrals. Amber (--signal) means one thing: the next
+   or in-progress stop. Blue text on the page or a blue tint uses
+   --brand-depth. Visited, missed and skipped mark stop outcomes. */
 :root {
-  --brand-depth: #14213d;
-  --brand: #14213d;
-  --brand-press: #0b1327;
-  --brand-soft: #b8c2d8;
-  --brand-tint: #e8ecf5;
-  --brand-surface: #f3f5fa;
-  --brand-10: rgb(20 33 61 / 0.08);
-  --signal: #ff7a1a;
-  --signal-press: #f26a05;
-  --signal-foreground: #14213d;
-  --signal-text: #c2500a;
+  --brand-depth: #174ea6;
+  --brand: #1a73e8;
+  --brand-press: #1765cc;
+  --brand-hover: #4285f4;
+  --brand-soft: #aecbfa;
+  --brand-tint: #e8f0fe;
+  --brand-surface: #f8fbff;
+  --brand-10: rgb(26 115 232 / 0.08);
+  --signal: #f59e0b;
+  --signal-tint: #faf2db;
+  --signal-ink: #78350f;
+  --signal-foreground: #1f2430;
 
-  --route-active: #2563eb;
-  --route-completed: #12a150;
-  --route-delayed: #b91c1c;
-  --route-pending: #667085;
+  --route-active: #4285f4;
+  --route-casing: #1a73e8;
+  --route-done: #9ba8b7;
+  --route-completed: #10b981;
+  --route-delayed: #ef4444;
+  --route-pending: #6b7280;
 
-  --series-completed: #2f6db5;
-  --series-pending: #ea580c;
-  --chart-grid: #edf0f3;
+  --series-completed: #1a73e8;
+  --series-pending: #6b7280;
+  --on-status: #1f2430;
+  --on-pending: #ffffff;
+  --chart-grid: #e6eaf0;
 
-  --success: #067647;
-  --success-bg: #ecfdf3;
-  --warning: #b54708;
-  --warning-bg: #fff6e5;
-  --danger: #b42318;
-  --danger-bg: #fef3f2;
-  --info: #175cd3;
-  --info-bg: #eff6ff;
-  --neutral-fg: #475467;
-  --neutral-bg: #f2f4f7;
+  --success: #065f46;
+  --success-bg: #d1fae5;
+  --warning: #78350f;
+  --warning-bg: #faf2db;
+  --danger: #991b1b;
+  --danger-bg: #fee2e2;
+  --info: #174ea6;
+  --info-bg: #e8f0fe;
+  --neutral-fg: #374151;
+  --neutral-bg: #f3f4f6;
 
   --sidebar-w: 264px;
   --sidebar-w-collapsed: 72px;
   --header-h: 64px;
 
-  --ink: #161c2b;
-  --ink-body: #343c4f;
-  --ink-muted: #4a5d7e;
-  --ink-faint: #98a2b3;
-  --border-color: #e4e7ef;
-  --border-soft: #eef0f5;
-  --bg-page: #f7f8fb;
+  --ink: #1f2430;
+  --ink-body: #374151;
+  --ink-muted: #5f6b7a;
+  --ink-faint: #9ba8b7;
+  --border-color: #e6eaf0;
+  --border-soft: #eef1f6;
+  --bg-page: #f8fafc;
   --bg-card: #ffffff;
   --bg-sidebar: #ffffff;
-  --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
-  --pop-shadow: 0 12px 40px rgb(16 24 40 / 0.14);
+  --card-shadow: 0 2px 8px rgb(31 36 48 / 0.08);
+  --pop-shadow: 0 12px 40px rgb(31 36 48 / 0.14);
 
   --background: var(--bg-page);
   --foreground: var(--ink);
@@ -73,67 +77,73 @@
   --muted-foreground: var(--ink-muted);
   --accent: var(--brand-surface);
   --accent-foreground: var(--ink);
-  --destructive: #dc2626;
+  --destructive: #991b1b;
   --border: var(--border-color);
   --input: var(--border-color);
   --ring: var(--brand);
-  --radius: 0.625rem;
+  --radius: 8px;
 }
 
 .dark {
   color-scheme: dark;
-  --brand-depth: #ffe3cc;
-  --brand: #ff8f3d;
-  --brand-press: #ffab6e;
-  --brand-soft: #7a4520;
-  --brand-tint: #35251f;
-  --brand-surface: #211f2a;
-  --brand-10: rgb(255 143 61 / 0.14);
-  --signal: #ff8f3d;
-  --signal-press: #ffab6e;
-  --signal-text: #ff8f3d;
+  --brand-depth: #d2e3fc;
+  --brand: #8ab4f8;
+  --brand-press: #aecbfa;
+  --brand-hover: #669df6;
+  --brand-soft: #3b5c93;
+  --brand-tint: #22345c;
+  --brand-surface: #111c33;
+  --brand-10: rgb(138 180 248 / 0.14);
+  --signal-tint: #3d2e12;
+  --signal-ink: #fcd34d;
 
-  --route-active: #4c8dff;
-  --route-completed: #0f9f74;
-  --route-delayed: #e5484d;
-  --route-pending: #98a2b3;
+  --route-active: #8ab4f8;
+  --route-casing: #174ea6;
+  --route-done: #5f6b7a;
+  --route-completed: #34d399;
+  --route-delayed: #f87171;
+  --route-pending: #9ca3af;
 
-  --series-completed: #4c8dff;
-  --series-pending: #e0661f;
-  --chart-grid: #232f47;
+  --series-completed: #8ab4f8;
+  --series-pending: #9ca3af;
+  --on-status: #0d1526;
+  --on-pending: #0d1526;
+  --chart-grid: #1e2d4a;
 
-  --success: #4ade80;
-  --success-bg: #0f2e22;
-  --warning: #fbbf5c;
-  --warning-bg: #33260f;
-  --danger: #ff8a80;
-  --danger-bg: #3a1c1c;
-  --info: #7cb0ff;
-  --info-bg: #132a47;
-  --neutral-fg: #b9c2cf;
-  --neutral-bg: #1c2640;
+  --success: #a7f3d0;
+  --success-bg: #0f3b2e;
+  --warning: #fcd34d;
+  --warning-bg: #3d2e12;
+  --danger: #fecaca;
+  --danger-bg: #4a1d1d;
+  --info: #d2e3fc;
+  --info-bg: #22345c;
+  --neutral-fg: #d1d5db;
+  --neutral-bg: #273043;
 
-  --ink: #eef1f8;
-  --ink-body: #c8d0e0;
-  --ink-muted: #94a1bb;
-  --ink-faint: #667391;
-  --border-color: #263250;
-  --border-soft: #1e2942;
-  --bg-page: #0b1120;
-  --bg-card: #121a2e;
-  --bg-sidebar: #0e1628;
+  --ink: #e2e8f0;
+  --ink-body: #d1d5db;
+  --ink-muted: #9ba8b7;
+  --ink-faint: #5f6b7a;
+  --border-color: #1e2d4a;
+  --border-soft: #1e2d4a;
+  --bg-page: #0d1526;
+  --bg-card: #1a2440;
+  --bg-sidebar: #1a2440;
   --card-shadow: none;
   --pop-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
 
-  --popover: #17213a;
-  --primary-foreground: #14213d;
+  --popover: #1a2440;
+  --primary-foreground: #0d1526;
+  --destructive: #f87171;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-figtree), var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-brand-depth: var(--brand-depth);
   --color-brand: var(--brand);
@@ -143,9 +153,9 @@
   --color-brand-surface: var(--brand-surface);
   --color-brand-10: var(--brand-10);
   --color-signal: var(--signal);
-  --color-signal-press: var(--signal-press);
+  --color-signal-tint: var(--signal-tint);
   --color-signal-foreground: var(--signal-foreground);
-  --color-signal-text: var(--signal-text);
+  --color-signal-ink: var(--signal-ink);
 
   --color-ink: var(--ink);
   --color-ink-body: var(--ink-body);
@@ -175,11 +185,12 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.2);
-  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
 
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
@@ -194,6 +205,14 @@
   html {
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  .tabular-nums {
+    font-family: var(--font-mono);
   }
   body {
     background-color: var(--bg-page);
@@ -272,7 +291,7 @@
   font-size: 10px;
 }
 .leaflet-container .leaflet-control-attribution a {
-  color: var(--brand);
+  color: var(--brand-depth);
 }
 .rg-marker {
   display: flex !important;
@@ -283,7 +302,7 @@
   color: #fff;
   font-size: 10px;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgb(16 24 40 / 0.35);
+  box-shadow: 0 2px 6px rgb(31 36 48 / 0.35);
   transition: transform 0.15s;
 }
 .rg-marker:hover {
@@ -292,6 +311,9 @@
 .rg-marker svg {
   width: 15px;
   height: 15px;
+}
+.rg-marker-next {
+  box-shadow: 0 0 0 5px var(--signal-tint), 0 2px 6px rgb(31 36 48 / 0.35);
 }
 .rg-marker-square {
   border-radius: 8px;

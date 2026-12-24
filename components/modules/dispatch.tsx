@@ -167,7 +167,7 @@ function Dispatch({ db }: { db: Db }) {
           ) : <Empty>Every delivery for this day is assigned.</Empty>}
         </Panel>
         <Panel title="Dispatch map" subtitle="Routes for the day; purple dots are unassigned.">
-          <RouteMap className="h-[470px]" routes={mapRoutes.length ? mapRoutes : [{ id: "depot", label: db.ops.depot.name, color: "#14213d", path: [], start: db.ops.depot, end: null, stops: [] }]} selectedId={selected} onSelect={setSelected} customers={unassigned.map((d) => ({ id: d.id, kind: "customer" as const, name: d.customerName, address: d.address, contact: "", lat: d.lat, lng: d.lng }))} onPickCustomer={(id) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id])} />
+          <RouteMap className="h-[470px]" routes={mapRoutes.length ? mapRoutes : [{ id: "depot", label: db.ops.depot.name, color: "#1a73e8", path: [], start: db.ops.depot, end: null, stops: [] }]} selectedId={selected} onSelect={setSelected} customers={unassigned.map((d) => ({ id: d.id, kind: "customer" as const, name: d.customerName, address: d.address, contact: "", lat: d.lat, lng: d.lng }))} onPickCustomer={(id) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id])} />
         </Panel>
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-2">

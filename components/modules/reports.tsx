@@ -17,13 +17,13 @@ import { deliveryStats } from "./delivery";
 import { performanceOf } from "./drivers";
 
 export const REPORTS = [
-  { id: "routes", title: "Route Reports", summary: "Routes created and completed, distance, duration, efficiency and delays." },
-  { id: "drivers", title: "Driver Reports", summary: "Performance, trips, distance, on-time rate and utilisation." },
-  { id: "fleet", title: "Fleet Reports", summary: "Utilisation, availability, maintenance and operating cost." },
-  { id: "deliveries", title: "Delivery Reports", summary: "Success, failures, delays and delivery time." },
-  { id: "customers", title: "Customer Reports", summary: "Visits, frequency, distribution and activity." },
-  { id: "field", title: "Field Activity Reports", summary: "Meetings, site visits and follow-ups by representative." },
-  { id: "performance", title: "Performance Reports", summary: "Week-by-week operational performance." },
+  { id: "routes", title: "Route reports", summary: "Routes created and completed, distance, duration, efficiency and delays." },
+  { id: "drivers", title: "Driver reports", summary: "Performance, trips, distance, on-time rate and utilisation." },
+  { id: "fleet", title: "Fleet reports", summary: "Utilisation, availability, maintenance and operating cost." },
+  { id: "deliveries", title: "Delivery reports", summary: "Success, failures, delays and delivery time." },
+  { id: "customers", title: "Customer reports", summary: "Visits, frequency, distribution and activity." },
+  { id: "field", title: "Field activity reports", summary: "Meetings, site visits and follow-ups by representative." },
+  { id: "performance", title: "Performance reports", summary: "Week-by-week operational performance." },
 ];
 
 export function ReportIndexScreen() {

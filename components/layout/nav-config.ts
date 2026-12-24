@@ -19,46 +19,46 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
   { label: "Overview", items: [{ label: "Dashboard", href: DASHBOARD_ROUTE, icon: LayoutDashboard }] },
   {
-    label: "Planning & Operations",
+    label: "Planning & operations",
     items: [
-      { label: "Route Planning", href: "/route-planner", icon: Route },
-      { label: "Route Optimization", href: "/route-optimization", icon: Sparkles },
-      { label: "Route Schedule", href: "/schedule", icon: CalendarDays },
-      { label: "Map View", href: "/map-view", icon: MapIcon },
-      { label: "Trip Management", href: "/trips", icon: History },
-      { label: "Route Templates", href: "/route-templates", icon: LayoutTemplate },
+      { label: "Route planning", href: "/route-planner", icon: Route },
+      { label: "Route optimization", href: "/route-optimization", icon: Sparkles },
+      { label: "Route schedule", href: "/schedule", icon: CalendarDays },
+      { label: "Map view", href: "/map-view", icon: MapIcon },
+      { label: "Trip management", href: "/trips", icon: History },
+      { label: "Route templates", href: "/route-templates", icon: LayoutTemplate },
     ],
   },
   {
-    label: "Fleet & Drivers",
+    label: "Fleet & drivers",
     items: [
-      { label: "Fleet Dashboard", href: "/fleet", icon: Gauge },
+      { label: "Fleet dashboard", href: "/fleet", icon: Gauge },
       { label: "Vehicles", href: "/vehicles", icon: Truck },
       { label: "Maintenance", href: "/vehicles/maintenance", icon: Wrench },
       { label: "Documents", href: "/vehicles/documents", icon: FileText },
       { label: "Drivers", href: "/drivers", icon: UserRound },
-      { label: "Driver Performance", href: "/drivers/performance", icon: ChartColumn },
+      { label: "Driver performance", href: "/drivers/performance", icon: ChartColumn },
       { label: "Availability", href: "/drivers/availability", icon: UserCheck },
     ],
   },
   {
-    label: "Customers & Field",
+    label: "Customers & field",
     items: [
       { label: "Customers", href: "/customers", icon: Building2 },
       { label: "Locations", href: "/locations", icon: MapPin },
       { label: "Territories", href: "/territories", icon: Shapes },
-      { label: "Field Visits", href: "/visits", icon: MapPinCheck },
-      { label: "Field Activities", href: "/field-activities", icon: Activity },
+      { label: "Field visits", href: "/visits", icon: MapPinCheck },
+      { label: "Field activities", href: "/field-activities", icon: Activity },
       { label: "Tasks", href: "/tasks", icon: ListTodo },
     ],
   },
   {
-    label: "Delivery & Dispatch",
+    label: "Delivery & dispatch",
     items: [
-      { label: "Delivery Dashboard", href: "/delivery-dashboard", icon: PackageSearch },
+      { label: "Delivery dashboard", href: "/delivery-dashboard", icon: PackageSearch },
       { label: "Deliveries", href: "/deliveries", icon: Package },
       { label: "Dispatch", href: "/dispatch", icon: Waypoints },
-      { label: "Proof of Delivery", href: "/proof-of-delivery", icon: ClipboardCheck },
+      { label: "Proof of delivery", href: "/proof-of-delivery", icon: ClipboardCheck },
       { label: "Exceptions", href: "/delivery-exceptions", icon: TriangleAlert },
     ],
   },
@@ -87,7 +87,7 @@ const LEAF: Record<string, string> = { new: "New", edit: "Edit", history: "Histo
 export function crumbs(pathname: string) {
   const match = activeNav(pathname);
   if (!match) return [{ label: "RouteGo" }];
-  const rest: string[] = pathname.startsWith("/routes/") ? ["Route Details"] : pathname.slice(match.item.href.length).split("/").filter(Boolean).map((s) => LEAF[s] ?? "Details");
+  const rest: string[] = pathname.startsWith("/routes/") ? ["Route details"] : pathname.slice(match.item.href.length).split("/").filter(Boolean).map((s) => LEAF[s] ?? "Details");
   // Report and settings sub-pages are named after their section.
   if (["/reports", "/settings"].includes(match.item.href) && rest.length) rest[0] = pathname.split("/")[2].replace(/^./, (c) => c.toUpperCase());
   return [{ label: match.group }, { label: match.item.label, href: rest.length ? match.item.href : undefined }, ...rest.map((label) => ({ label }))];

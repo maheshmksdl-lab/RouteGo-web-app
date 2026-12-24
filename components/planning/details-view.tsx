@@ -7,7 +7,8 @@ import { toast } from "sonner";
 import { Badge, Card, CardHeader, Empty, ProgressBar } from "@/components/shared/ui";
 import type { Planning } from "@/hooks/use-planning";
 import { formatClock, formatDuration, formatKm, isoDate, longDate } from "@/lib/format";
-import { progressOf, routeMetrics, title } from "@/lib/planning/metrics";
+import { progressOf, routeMetrics, title, nextStopIndex } from "@/lib/planning/metrics";
+import { cn } from "@/lib/utils";
 import type { PlanRoute } from "@/lib/planning/types";
 import { toMapRoute } from "./map-routes";
 import { RouteMap } from "./route-map";
@@ -120,10 +121,10 @@ export function DetailsView({ plan, id }: { plan: Planning; id: string }) {
             {route.stops.map((s, i) => (
               <li key={s.id} className="relative flex gap-3 pb-4 last:pb-0">
                 {i < route.stops.length - 1 && <span aria-hidden className="absolute top-7 bottom-0 left-[13px] w-px bg-line" />}
-                <span className="z-10 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-[11.5px] font-bold text-primary-foreground">{i + 1}</span>
+                <span className={cn("z-10 flex size-7 shrink-0 items-center justify-center rounded-full text-[11.5px] font-bold", i === nextStopIndex(route) ? "bg-signal text-signal-foreground ring-4 ring-signal-tint" : "bg-brand text-primary-foreground")}>{i + 1}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-x-2">
-                    <span className="text-[13px] font-semibold text-ink">{s.customer || s.name}</span>
+                    <span className="text-[13px] font-semibold text-ink">{s.customer || s.name}{i === nextStopIndex(route) && <span className="ml-2 rounded-full bg-signal-tint px-2 py-0.5 text-[11px] text-signal-ink">Next</span>}</span>
                     <Badge tone={s.status === "completed" ? "success" : s.status === "delayed" ? "danger" : "neutral"}>{title(s.status)}</Badge>
                   </div>
                   <p className="text-[12px] text-ink-muted">{s.address}</p>

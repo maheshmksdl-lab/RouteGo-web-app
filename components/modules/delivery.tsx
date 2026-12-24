@@ -71,7 +71,7 @@ function DeliveryDashboard({ db }: { db: Db }) {
     return { name: new Date(`${day}T00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric" }), Delivered: on.filter((d) => d.status === "delivered").length, Failed: on.filter((d) => d.status === "failed").length };
   });
   return (
-    <Page title="Delivery Dashboard" subtitle="Volume, progress and success." actions={<><Pick label="Period" className="w-40" value={days} onChange={setDays} options={[{ value: "1", label: "Today" }, { value: "7", label: "Last 7 days" }, { value: "30", label: "Last 30 days" }, { value: "", label: "All to date" }]} /><AddLink href="/deliveries/new">Create delivery</AddLink></>}>
+    <Page title="Delivery dashboard" subtitle="Volume, progress and success." actions={<><Pick label="Period" className="w-40" value={days} onChange={setDays} options={[{ value: "1", label: "Today" }, { value: "7", label: "Last 7 days" }, { value: "30", label: "Last 30 days" }, { value: "", label: "All to date" }]} /><AddLink href="/deliveries/new">Create delivery</AddLink></>}>
       <StatGrid>
         <IconStat icon={Package} label="Total deliveries" value={s.total} href="/deliveries" />
         <IconStat icon={Clock} label="Pending" value={s.pending} hint={`${s.assigned} assigned`} href="/dispatch" />
@@ -101,7 +101,7 @@ function DeliveryList({ db, history }: { db: Db; history?: boolean }) {
   const { ask, dialog } = useConfirm();
   return (
     <Page
-      title={history ? "Delivery History" : "Deliveries"} subtitle={history ? "Delivered, failed and cancelled." : "Every order and where it stands."}
+      title={history ? "Delivery history" : "Deliveries"} subtitle={history ? "Delivered, failed and cancelled." : "Every order and where it stands."}
       actions={<><TextLink href={history ? "/deliveries" : "/deliveries/history"} className={button}>{history ? "All deliveries" : "History"}</TextLink><AddLink href="/deliveries/new">Create delivery</AddLink></>}
     >
       <DataTable
@@ -325,7 +325,7 @@ function ProofList({ db }: { db: Db }) {
   const router = useRouter();
   const proof = (d: Delivery) => (isOpen(d) ? "Awaiting" : d.signature || d.photo ? "Captured" : d.status === "delivered" ? "Name only" : "Failure");
   return (
-    <Page title="Proof of Delivery" subtitle="Confirmations for today's and past deliveries.">
+    <Page title="Proof of delivery" subtitle="Confirmations for today's and past deliveries.">
       <DataTable
         name="proof records" rows={db.data.deliveries.filter((d) => d.status !== "cancelled" && d.date <= dayFrom(0))} rowKey={(d) => d.id} date={(d) => d.date} initialSort={{ key: "date", dir: -1 }} onOpen={(d) => router.push(`/deliveries/${d.id}`)}
         columns={[
@@ -354,7 +354,7 @@ function Exceptions({ db }: { db: Db }) {
   const rows = db.data.deliveries.filter((d) => d.exceptionType);
   const resolve = (d: Delivery) => { db.commit([put("deliveries", logged({ ...d, exceptionOpen: false }, "Exception resolved"))]); saved("Exception resolved"); };
   return (
-    <Page title="Delivery Exceptions" subtitle="Failed, delayed and damaged deliveries." actions={<button type="button" className={primaryButton} onClick={() => setRecording({ deliveryId: "", exceptionType: "", exceptionNote: "" })}>Record exception</button>}>
+    <Page title="Delivery exceptions" subtitle="Failed, delayed and damaged deliveries." actions={<button type="button" className={primaryButton} onClick={() => setRecording({ deliveryId: "", exceptionType: "", exceptionNote: "" })}>Record exception</button>}>
       <StatGrid>
         {EXCEPTIONS.slice(0, 4).map((t) => <IconStat key={t} icon={AlertTriangle} label={t} value={rows.filter((d) => d.exceptionType === t && d.exceptionOpen).length} hint="Open" />)}
       </StatGrid>

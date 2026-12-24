@@ -66,7 +66,7 @@ export function RoutePerformance({ ops, range }: { ops: Operations; range: Resol
   return (
     <Card id="performance" label="Route performance" className="scroll-mt-20">
       <CardHeader
-        title="Route Performance"
+        title="Route performance"
         subtitle={`Figures: ${range.label} · change ${range.compare}`}
         action={<Segmented label="Chart or table" value={view} onChange={setView} options={[{ value: "chart", label: "Charts" }, { value: "table", label: "Table" }]} />}
       />

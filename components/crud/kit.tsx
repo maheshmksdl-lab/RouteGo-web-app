@@ -10,7 +10,7 @@ import { formatDate, isoDate } from "@/lib/format";
 import type { Tone } from "@/lib/route-meta";
 import { cn } from "@/lib/utils";
 
-export const rowButton = "inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-brand hover:bg-brand-10 disabled:pointer-events-none disabled:opacity-40";
+export const rowButton = "inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] font-semibold text-brand-depth hover:bg-brand-10 disabled:pointer-events-none disabled:opacity-40";
 
 export function AddLink({ href, children }: { href: string; children: string }) {
   return (
@@ -74,7 +74,7 @@ export function Rows({ rows, empty, max = 8 }: { rows: { key: string; title: Rea
           return <li key={r.key}>{r.href ? <Link href={r.href} className={cn(cls, "hover:bg-brand-surface")}>{inner}</Link> : <div className={cls}>{inner}</div>}</li>;
         })}
       </ul>
-      {rows.length > max && <button type="button" className="px-5 py-2.5 text-[12px] font-semibold text-brand" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</button>}
+      {rows.length > max && <button type="button" className="px-5 py-2.5 text-[12px] font-semibold text-brand-depth" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</button>}
     </>
   );
 }
@@ -95,7 +95,7 @@ export function IconStat({ icon: Icon, label, value, hint, href }: { icon: Lucid
   const body = (
     <>
       <span className="flex items-center gap-2.5">
-        <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand"><Icon size={17} /></span>
+        <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-depth"><Icon size={17} /></span>
         <span className="min-w-0 text-[12.5px] leading-4 font-medium text-ink-body">{label}</span>
       </span>
       <span className="text-[24px] leading-8 font-semibold text-ink">{value}</span>
@@ -107,7 +107,7 @@ export function IconStat({ icon: Icon, label, value, hint, href }: { icon: Lucid
 }
 export const StatGrid = ({ children }: { children: ReactNode }) => <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{children}</div>;
 
-const PALETTE = ["var(--series-completed)", "var(--series-pending)", "var(--route-completed)", "var(--route-pending)", "var(--route-delayed)"];
+const PALETTE = ["var(--series-completed)", "var(--series-pending)", "var(--route-completed)", "var(--route-delayed)", "var(--brand-soft)"];
 const tooltip = { background: "var(--popover)", border: "1px solid var(--border-color)", borderRadius: 8, fontSize: 12, color: "var(--ink)" };
 
 export function Bars({ title, data, series = ["value"], subtitle }: { title: string; subtitle?: string; data: Record<string, string | number>[]; series?: string[] }) {
@@ -180,7 +180,7 @@ export function MonthCalendar({ events, onDay, selected }: { events: { date: str
             <button key={iso} type="button" aria-pressed={iso === selected} aria-label={`${dateText(iso)}, ${list.length} entries`} onClick={() => onDay(iso)} className={cn("min-h-14 min-w-0 bg-card p-1 text-left align-top hover:bg-brand-surface sm:min-h-20", iso === selected && "bg-brand-surface ring-2 ring-brand ring-inset", day.getMonth() !== month.getMonth() && "opacity-45")}>
               <span className="text-[12px] font-medium text-ink">{day.getDate()}</span>
               {list.slice(0, 2).map((e, k) => <span key={k} className="hidden truncate text-[11px] text-ink-body sm:block">{e.label}</span>)}
-              {list.length > 0 && <span className="block text-[11px] font-semibold text-brand">{list.length > 2 ? `+${list.length - 2}` : ""}<span className="sm:hidden">{list.length <= 2 ? list.length : ""}</span></span>}
+              {list.length > 0 && <span className="block text-[11px] font-semibold text-brand-depth">{list.length > 2 ? `+${list.length - 2}` : ""}<span className="sm:hidden">{list.length <= 2 ? list.length : ""}</span></span>}
             </button>
           );
         })}

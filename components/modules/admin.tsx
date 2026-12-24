@@ -57,7 +57,7 @@ function Notifications({ db }: { db: Db }) {
             ))}
           </ul>
         ) : <Empty>No notifications match.</Empty>}
-        {list.length > shown && <button type="button" className="px-4 py-3 text-[12px] font-semibold text-brand" onClick={() => setShown(shown + 25)}>Show more ({list.length - shown})</button>}
+        {list.length > shown && <button type="button" className="px-4 py-3 text-[12px] font-semibold text-brand-depth" onClick={() => setShown(shown + 25)}>Show more ({list.length - shown})</button>}
       </Card>
       <Modal open={open !== null} onClose={() => setOpen(null)} title={open?.title ?? ""} description={open ? `${open.category} · ${when(open.at)}` : ""}>
         <p className="text-[13px] text-ink">{open?.detail}</p>
@@ -138,15 +138,15 @@ function Integrations({ db }: { db: Db }) {
 export const SECTIONS = [
   { id: "general", title: "General", summary: "Time, date, distance, currency and theme." },
   { id: "organization", title: "Organization", summary: "Organisation profile and company details." },
-  { id: "users", title: "User Management", summary: "User accounts and their roles." },
-  { id: "roles", title: "Roles & Permissions", summary: "What each role may do." },
+  { id: "users", title: "User management", summary: "User accounts and their roles." },
+  { id: "roles", title: "Roles & permissions", summary: "What each role may do." },
   { id: "notifications", title: "Notifications", summary: "Which notices you see." },
-  { id: "routes", title: "Route Settings", summary: "Defaults for new routes and optimisation." },
-  { id: "vehicles", title: "Vehicle Settings", summary: "Service interval, warnings and cost rates." },
-  { id: "delivery", title: "Delivery Settings", summary: "Proof of delivery and failure reasons." },
-  { id: "map", title: "Map Settings", summary: "Default map style." },
+  { id: "routes", title: "Route settings", summary: "Defaults for new routes and optimisation." },
+  { id: "vehicles", title: "Vehicle settings", summary: "Service interval, warnings and cost rates." },
+  { id: "delivery", title: "Delivery settings", summary: "Proof of delivery and failure reasons." },
+  { id: "map", title: "Map settings", summary: "Default map style." },
   { id: "security", title: "Security", summary: "Sign-in policy for a future backend." },
-  { id: "data", title: "Data Management", summary: "Export, import and reset." },
+  { id: "data", title: "Data management", summary: "Export, import and reset." },
 ];
 
 export function SettingsIndexScreen() {

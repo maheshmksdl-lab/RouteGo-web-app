@@ -126,16 +126,23 @@ export default function MapCanvas(props: MapCanvasProps) {
       const { driver, reg } = vehicleLabel(ops, r);
       const summary = `<b>${r.id}</b> · ${meta.label}<br>${esc(r.name)}<br>${esc(driver)} · ${esc(reg)}<br>${formatKm(r.distanceKm)} · ${r.stops.length} stops${r.delayMin ? `<br>Running ${r.delayMin} min late` : ""}`;
       if (layers.routes) {
-        if (selected) L.polyline(r.path, { color: "#ffffff", weight: 9, opacity: 0.9, interactive: false }).addTo(group);
+        if (selected) L.polyline(r.path, { color: r.status === "active" ? "var(--route-casing)" : "var(--bg-card)", weight: 9, opacity: 0.9, interactive: false }).addTo(group);
         L.polyline(r.path, { color: meta.color, weight: selected ? 5 : 3.5, opacity: faded ? 0.25 : 0.9, dashArray: meta.dash })
           .bindTooltip(summary, { sticky: true })
           .on("click", () => select.current(r.id))
           .addTo(group);
       }
       if (layers.stops && !faded) {
+        const running = r.status === "active" || r.status === "delayed";
+        const next = running ? r.stops.findIndex((_, i) => r.progress < (i + 1) / r.stops.length) : -1;
         r.stops.forEach((s, i) => {
           const done = r.progress >= (i + 1) / r.stops.length;
-          const marker = L.circleMarker([s.lat, s.lng], { radius: selected ? 7 : 5, color: meta.color, weight: 2.5, fillColor: done ? meta.color : "#ffffff", fillOpacity: 1 })
+          const isNext = i === next;
+          const marker = (
+            isNext && selected
+              ? L.marker([s.lat, s.lng], { icon: markerIcon(String(i + 1), "var(--signal)", 32, "rg-marker-next"), title: `Next stop: ${s.customer}`, zIndexOffset: 500 })
+              : L.circleMarker([s.lat, s.lng], { radius: selected ? 7 : isNext ? 6 : 5, color: isNext ? "var(--signal)" : meta.color, weight: 2.5, fillColor: isNext ? "var(--signal)" : done ? meta.color : "#ffffff", fillOpacity: 1 })
+          )
             .bindPopup(`<b>${esc(s.customer)}</b><br>${esc(s.area)}<br>Stop ${i + 1} of ${r.stops.length} · ${r.id}<br>${done ? "Delivered" : `ETA ${formatClock(s.eta + r.delayMin)}`}`)
             .addTo(group);
           markers.current.set(`stop:${s.id}`, marker);
@@ -143,20 +150,20 @@ export default function MapCanvas(props: MapCanvasProps) {
       }
       if (selected) {
         const end = r.path[r.path.length - 1];
-        L.marker(r.path[0], { icon: markerIcon("S", "#14213d", 22) }).bindTooltip("Start").addTo(group);
-        L.marker(end, { icon: markerIcon("E", "var(--signal)", 22), zIndexOffset: 500 }).bindTooltip("End").addTo(group);
+        L.marker(r.path[0], { icon: markerIcon("S", "#1f2430", 22) }).bindTooltip("Start").addTo(group);
+        L.marker(end, { icon: markerIcon("E", "#174ea6", 22), zIndexOffset: 500 }).bindTooltip("End").addTo(group);
       }
     });
 
     if (layers.depot) {
-      L.marker([ops.depot.lat, ops.depot.lng], { icon: markerIcon(ICONS.depot, "#14213d", 30, "rg-marker-square"), title: ops.depot.name })
+      L.marker([ops.depot.lat, ops.depot.lng], { icon: markerIcon(ICONS.depot, "#1f2430", 30, "rg-marker-square"), title: ops.depot.name })
         .bindPopup(`<b>${esc(ops.depot.name)}</b><br>Start point for all routes`)
         .addTo(group);
     }
     if (layers.drivers) {
       ops.reps.forEach((p) => {
         points.push([p.lat, p.lng]);
-        const marker = L.marker([p.lat, p.lng], { icon: markerIcon(p.name.split(" ").map((w) => w[0]).join(""), "#7c3aed", 26), title: `${p.name} (field rep)` })
+        const marker = L.marker([p.lat, p.lng], { icon: markerIcon(p.name.split(" ").map((w) => w[0]).join(""), "#174ea6", 26), title: `${p.name} (field rep)` })
           .bindPopup(`<b>${esc(p.name)}</b> · Field rep<br>${esc(p.activity)}<br>${p.visitsDone} of ${p.visitsPlanned} visits done`)
           .addTo(group);
         markers.current.set(`rep:${p.id}`, marker);

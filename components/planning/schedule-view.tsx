@@ -63,7 +63,7 @@ export function ScheduleView({ plan }: { plan: Planning }) {
   const dayRoutes = on(cursor);
 
   return (
-    <Page title="Route Schedule" subtitle="Click a route to open its details." actions={<Link className={signalButton} href={`/route-planner?date=${cursor}`}><Plus size={15} aria-hidden /> Schedule route</Link>}>
+    <Page title="Route schedule" subtitle="Click a route to open its details." actions={<Link className={signalButton} href={`/route-planner?date=${cursor}`}><Plus size={15} aria-hidden /> Schedule route</Link>}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={iconButton} aria-label={`Previous ${view}`} onClick={() => step(-1)}><ChevronLeft size={18} /></button>
@@ -135,9 +135,9 @@ export function ScheduleView({ plan }: { plan: Planning }) {
                   </button>
                   <div className="hidden space-y-0.5 sm:block">
                     {list.slice(0, 2).map((r) => <Event key={r.id} plan={plan} route={r} compact />)}
-                    {list.length > 2 && <button type="button" onClick={() => openDay(d)} className="rounded px-1 text-[11px] font-medium text-brand">+{list.length - 2} more</button>}
+                    {list.length > 2 && <button type="button" onClick={() => openDay(d)} className="rounded px-1 text-[11px] font-medium text-brand-depth">+{list.length - 2} more</button>}
                   </div>
-                  {list.length > 0 && <p aria-hidden className="text-center text-[11px] font-semibold text-brand sm:hidden">{list.length}</p>}
+                  {list.length > 0 && <p aria-hidden className="text-center text-[11px] font-semibold text-brand-depth sm:hidden">{list.length}</p>}
                 </div>
               );
             })}

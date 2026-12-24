@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CustomerFormScreen } from "@/components/modules/customers";
 
-export const metadata: Metadata = { title: "Edit Customer" };
+export const metadata: Metadata = { title: "Edit customer" };
 
 export default async function Page({ params }: PageProps<"/customers/[id]/edit">) {
   const { id } = await params;

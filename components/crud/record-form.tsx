@@ -89,7 +89,7 @@ function Control({ f, id, value, set, invalid, all }: { f: FieldDef; id: string;
       const lat = Number(all.lat), lng = Number(all.lng);
       return (
         <div id={id}>
-          <RouteMap className="h-64 rounded-lg border border-line" routes={[{ id: "pin", label: "Selected location", color: "#14213d", path: [], start: { lat, lng, name: "Selected location" }, end: null, stops: [] }]} onPickPoint={(p) => set({ lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5) })} />
+          <RouteMap className="h-64 rounded-lg border border-line" routes={[{ id: "pin", label: "Selected location", color: "#1a73e8", path: [], start: { lat, lng, name: "Selected location" }, end: null, stops: [] }]} onPickPoint={(p) => set({ lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5) })} />
           <p className="mt-1 text-[11.5px] text-ink-muted">Click the map to move the pin. Selected: {lat.toFixed(5)}, {lng.toFixed(5)}</p>
         </div>
       );

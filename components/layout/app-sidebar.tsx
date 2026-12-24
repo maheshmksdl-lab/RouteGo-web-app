@@ -31,13 +31,13 @@ function NavRow({ item, collapsed, onNavigate }: { item: NavItem; collapsed: boo
     "group relative flex items-center rounded-lg text-[13.5px] leading-5 transition-colors focus-visible:-outline-offset-2",
     collapsed ? "mx-auto size-9 justify-center" : "h-[34px] w-full gap-3 px-3",
     active
-      ? cn("bg-brand-10 font-semibold text-ink", !collapsed && "before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-signal")
+      ? cn("bg-brand-10 font-semibold text-ink", !collapsed && "before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-brand")
       : "text-ink-body hover:bg-brand-10 hover:text-ink",
   );
   return (
     <SideTip show={collapsed} label={item.label}>
       <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={cls}>
-        <Icon size={18} aria-hidden className={cn("shrink-0", active ? "text-brand" : "text-ink-muted group-hover:text-ink")} />
+        <Icon size={18} aria-hidden className={cn("shrink-0", active ? "text-brand-depth" : "text-ink-muted group-hover:text-ink")} />
         <span className={collapsed ? "sr-only" : "truncate"}>{item.label}</span>
       </Link>
     </SideTip>
@@ -59,7 +59,7 @@ function Nav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () =>
                   type="button"
                   aria-expanded={open}
                   onClick={() => setClosed(open ? [...closed, group.label] : closed.filter((g) => g !== group.label))}
-                  className="mb-1 flex w-full items-center justify-between rounded-md px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-brand uppercase hover:bg-brand-10"
+                  className="mb-1 flex w-full items-center justify-between rounded-md px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-brand-depth uppercase hover:bg-brand-10"
                 >
                   {group.label}
                   <ChevronDown size={13} aria-hidden className={cn("transition-transform", !open && "-rotate-90")} />

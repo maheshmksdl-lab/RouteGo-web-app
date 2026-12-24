@@ -23,7 +23,7 @@ const MODES = [
   { value: "bike", label: "Two-wheeler", minPerKm: 2 },
   { value: "truck", label: "Truck", minPerKm: 3.2 },
 ];
-const COLORS = ["#2563eb", "#c2500a", "#7c3aed", "#0f9f74", "#be185d", "#4a5d7e"];
+const COLORS = ["#1a73e8", "#065f46", "#991b1b", "#174ea6", "#374151", "#10b981"];
 
 interface Result {
   before: PlanRoute[];
@@ -114,7 +114,7 @@ export function OptimizeView({ plan, ids }: { plan: Planning; ids: string[] }) {
   const delta = (before: number, after: number, fmt: (n: number) => string) => (before === after ? "No change" : `${fmt(Math.abs(before - after))} ${after < before ? "saved" : "more"}`);
 
   return (
-    <Page title="Route Optimization" subtitle="Demo optimizer running in your browser on straight-line estimates. No routing or optimization service is connected.">
+    <Page title="Route optimization" subtitle="Demo optimizer running in your browser on straight-line estimates. No routing or optimization service is connected.">
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)]">
         <div className="space-y-4">
           <Card label="Routes to optimize">
@@ -155,7 +155,7 @@ export function OptimizeView({ plan, ids }: { plan: Planning; ids: string[] }) {
                     <span className="block text-[13px] font-semibold text-ink">{o.label}</span>
                     <span className="block text-[11.5px] text-ink-muted">{o.hint}</span>
                   </span>
-                  {objective === o.value && <Check size={16} aria-hidden className="shrink-0 text-brand" />}
+                  {objective === o.value && <Check size={16} aria-hidden className="shrink-0 text-brand-depth" />}
                 </button>
               ))}
             </div>

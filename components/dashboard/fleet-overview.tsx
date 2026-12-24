@@ -58,7 +58,7 @@ export function DriverOverview({ ops, filter, onFilter }: { ops: Operations; fil
                   <td className="hidden px-3 py-2 md:table-cell">
                     {vehicle ? (
                       <>
-                        <span className="block whitespace-nowrap text-ink">{vehicle.reg}</span>
+                        <span className="block whitespace-nowrap text-ink tabular-nums">{vehicle.reg}</span>
                         <span className="block text-[11.5px] text-ink-muted">{vehicle.model}</span>
                       </>
                     ) : (
@@ -80,7 +80,7 @@ export function DriverOverview({ ops, filter, onFilter }: { ops: Operations; fil
                         className="block w-full rounded text-left"
                       >
                         <span className="mb-1 flex justify-between gap-2 text-[11.5px]">
-                          <span className="font-medium text-brand">{route.id}</span>
+                          <span className="font-medium text-brand-depth tabular-nums">{route.id}</span>
                           <span className="text-ink-muted">{route.status === "pending" ? "Not started" : `${Math.round(route.progress * 100)}%`}</span>
                         </span>
                         <ProgressBar value={route.progress} color={ROUTE_META[route.status].color} label={`${route.id} progress`} />
@@ -149,7 +149,7 @@ export function FleetStatus({ ops }: { ops: Operations }) {
                 {onMap ? (
                   <button
                     type="button"
-                    className="font-medium text-brand"
+                    className="font-medium text-brand-depth"
                     onClick={() => {
                       showOnMap("vehicle", v.id);
                       document.getElementById("operations-map")?.scrollIntoView({ behavior: "smooth" });

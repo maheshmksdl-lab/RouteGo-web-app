@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DeliveryFormScreen } from "@/components/modules/delivery";
 
-export const metadata: Metadata = { title: "Edit Delivery" };
+export const metadata: Metadata = { title: "Edit delivery" };
 
 export default async function Page({ params }: PageProps<"/deliveries/[id]/edit">) {
   const { id } = await params;
