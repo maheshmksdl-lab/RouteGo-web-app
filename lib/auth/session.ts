@@ -13,6 +13,9 @@ export const DEFAULT_MS = 12 * 60 * 60 * 1000;
 
 export type SessionPayload = { sub: string; exp: number };
 
+/** False when the server has no usable SESSION_SECRET: nobody can then be signed in. */
+export const hasSessionSecret = () => (process.env.SESSION_SECRET?.length ?? 0) >= 32;
+
 function secret(): Buffer {
   const value = process.env.SESSION_SECRET;
   if (!value || value.length < 32) {
@@ -30,7 +33,8 @@ export function encodeSession(payload: SessionPayload): string {
 
 /** The payload if the token is well-formed, correctly signed and not expired; otherwise null. */
 export function decodeSession(token: string | undefined): SessionPayload | null {
-  if (!token) return null;
+  // A leftover cookie on an unconfigured server must not crash every page.
+  if (!token || !hasSessionSecret()) return null;
   const dot = token.indexOf(".");
   if (dot <= 0) return null;
   const data = token.slice(0, dot);
