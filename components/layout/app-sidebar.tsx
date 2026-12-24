@@ -9,7 +9,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useStoredState } from "@/hooks/use-stored-state";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "./app-logo";
-import { activeNav, NAV_GROUPS, type NavItem } from "./nav-config";
+import { workspaceOf } from "@/lib/mock-data/workspaces";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { activeNav, navFor, pathKind, type NavItem } from "./nav-config";
 import { useShell } from "./shell-context";
 
 const NONE: string[] = [];
@@ -24,8 +26,16 @@ function SideTip({ show, label, children }: { show: boolean; label: string; chil
   );
 }
 
+/** The stored workspace is only known after hydration. */
+function useKind() {
+  const { workspaceId } = useShell();
+  return useHydrated() ? workspaceOf(workspaceId).kind : "logistics";
+}
+
 function NavRow({ item, collapsed, onNavigate }: { item: NavItem; collapsed: boolean; onNavigate?: () => void }) {
-  const active = activeNav(usePathname())?.item.href === item.href;
+  const pathname = usePathname();
+  const kind = useKind();
+  const active = activeNav(pathname, pathKind(pathname) ?? kind)?.item.href === item.href;
   const Icon = item.icon;
   const cls = cn(
     "group relative flex items-center rounded-lg text-[13.5px] leading-5 transition-colors focus-visible:-outline-offset-2",
@@ -46,9 +56,10 @@ function NavRow({ item, collapsed, onNavigate }: { item: NavItem; collapsed: boo
 
 function Nav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const [closed, setClosed] = useStoredState<string[]>("evoq-routego:nav-closed", NONE);
+  const groups = navFor(useKind());
   return (
     <nav aria-label="Main navigation" className={cn("flex-1 overflow-x-hidden overflow-y-auto pb-3 scrollbar-thin", collapsed ? "px-2" : "px-3")}>
-      {NAV_GROUPS.map((group, i) => {
+      {groups.map((group, i) => {
         // The icon rail has no headings, so every group shows there.
         const open = collapsed || !closed.includes(group.label);
         return (

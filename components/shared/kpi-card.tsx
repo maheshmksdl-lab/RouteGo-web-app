@@ -15,6 +15,8 @@ export interface Kpi {
   compare: string;
   /** For counts such as pending work, a rise is bad news. */
   lowerIsBetter?: boolean;
+  /** Money and percentages; counts need none. */
+  format?: (n: number) => string;
   onSelect: () => void;
   action: string;
 }
@@ -39,7 +41,7 @@ export function KpiCard({ kpi }: { kpi: Kpi }) {
         <span className="min-w-0 text-[12.5px] leading-4 font-medium text-ink-body">{kpi.label}</span>
       </span>
       <span className="flex items-end justify-between gap-2">
-        <span className="text-[26px] leading-8 font-semibold tracking-[-0.02em] text-ink">{kpi.value.toLocaleString("en-IN")}</span>
+        <span className="text-[26px] leading-8 font-semibold tracking-[-0.02em] text-ink">{kpi.format ? kpi.format(kpi.value) : kpi.value.toLocaleString("en-IN")}</span>
         <Sparkline data={kpi.trend} />
       </span>
       <span className="flex flex-wrap items-center gap-x-1.5 text-[11.5px] leading-4 text-ink-muted">
@@ -49,7 +51,7 @@ export function KpiCard({ kpi }: { kpi: Kpi }) {
           {kpi.previous === 0 && diff !== 0 ? "New" : `${Math.abs(pct).toFixed(diff === 0 ? 0 : 1)}%`}
         </span>
         <span>
-          {diff === 0 ? "no change" : `${diff > 0 ? "+" : "−"}${Math.abs(diff).toLocaleString("en-IN")}`} {kpi.compare}
+          {diff === 0 ? "no change" : `${diff > 0 ? "+" : "−"}${kpi.format ? kpi.format(Math.abs(diff)) : Math.abs(diff).toLocaleString("en-IN")}`} {kpi.compare}
         </span>
       </span>
     </button>

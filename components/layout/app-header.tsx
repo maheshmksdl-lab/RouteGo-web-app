@@ -2,16 +2,20 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { crumbs } from "./nav-config";
+import { DASHBOARD_ROUTE } from "@/lib/routes";
 import Link from "next/link";
-import { useState } from "react";
-import { Bell, Building2, Check, ChevronDown, CircleQuestionMark, Menu, Moon, PanelLeft, RotateCcw, Search, Sun, UserRound, X } from "lucide-react";
+import { startTransition, useState } from "react";
+import { logout } from "@/app/actions/auth";
+import { Bell, Briefcase, Check, Wrench, Truck, ChevronDown, CircleQuestionMark, Menu, Moon, PanelLeft, LogOut, RotateCcw, Search, Sun, UserRound, X } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { Confirm } from "@/components/planning/ui";
 import { put, useDb } from "@/hooks/use-db";
 import { noticesOf, wanted } from "@/lib/db/notifications";
 import { useTheme } from "@/hooks/use-theme";
-import { CURRENT_USER, WORKSPACES } from "@/lib/mock-data/workspaces";
+import { CURRENT_USER, WORKSPACES, workspaceOf, type WorkspaceKind } from "@/lib/mock-data/workspaces";
+import { BizNotifications } from "@/components/biz/notifications";
+import { BizSearch } from "@/components/biz/search";
 import { cn } from "@/lib/utils";
 import { LogoMark } from "./app-logo";
 import { GlobalSearch } from "./global-search";
@@ -19,31 +23,49 @@ import { useShell } from "./shell-context";
 
 const tool = "relative inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-body transition-colors hover:bg-brand-10 hover:text-ink data-[state=open]:bg-brand-10";
 
+const KIND_ICON: Record<WorkspaceKind, typeof Truck> = { logistics: Truck, sales: Briefcase, service: Wrench };
+
 function WorkspaceSelect() {
   const { workspaceId, setWorkspaceId } = useShell();
   const hydrated = useHydrated();
-  const current = WORKSPACES.find((w) => w.id === (hydrated ? workspaceId : "blr"))!;
+  const router = useRouter();
+  const current = workspaceOf(hydrated ? workspaceId : "blr");
+  const Icon = KIND_ICON[current.kind];
   return (
     <DropdownMenu>
       <DropdownMenuTrigger aria-label={`Workspace: ${current.name}, ${current.region}`} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-line px-2.5 text-left hover:bg-brand-10">
-        <Building2 size={16} aria-hidden className="text-brand-depth" />
+        <Icon size={16} aria-hidden className="text-brand-depth" />
         <span className="hidden sm:block">
           <span className="block text-[12.5px] leading-4 font-semibold text-ink">{current.name}</span>
           <span className="block text-[11px] leading-4 text-ink-muted">{current.region}</span>
         </span>
         <ChevronDown size={14} aria-hidden className="text-ink-muted" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60 rounded-xl">
+      <DropdownMenuContent align="end" className="w-[min(320px,calc(100vw-24px))] rounded-xl">
         <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
-        {WORKSPACES.map((w) => (
-          <DropdownMenuItem key={w.id} onSelect={() => setWorkspaceId(w.id)}>
-            <span className="flex-1">
-              <span className="block text-[13px] font-medium text-ink">{w.name}</span>
-              <span className="block text-[11.5px] text-ink-muted">{w.region}</span>
-            </span>
-            {w.id === workspaceId && <Check aria-label="Selected" />}
-          </DropdownMenuItem>
-        ))}
+        {WORKSPACES.map((w) => {
+          const ItemIcon = KIND_ICON[w.kind];
+          return (
+            <DropdownMenuItem
+              key={w.id}
+              className="items-start gap-3 py-2"
+              onSelect={() => {
+                setWorkspaceId(w.id);
+                router.push(DASHBOARD_ROUTE);
+              }}
+            >
+              <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-depth">
+                <ItemIcon size={16} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-semibold text-ink">{w.name}</span>
+                <span className="block text-[11.5px] leading-4 text-ink-body">{w.description}</span>
+                <span className="block text-[11px] leading-4 text-ink-muted">{w.region}</span>
+              </span>
+              {w.id === workspaceId && <Check aria-label="Selected" className="mt-1.5" />}
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -120,6 +142,7 @@ function HelpMenu() {
 function AccountMenu() {
   const { theme, toggle } = useTheme();
   const router = useRouter();
+  const { workspaceId } = useShell();
   const [resetting, setResetting] = useState(false);
   const reset = () => {
     for (const store of [localStorage, sessionStorage]) {
@@ -147,7 +170,7 @@ function AccountMenu() {
           <span className="block text-[12px] font-normal text-ink-muted">{CURRENT_USER.role} · Demo account</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => router.push("/settings/users")}>
+        <DropdownMenuItem onSelect={() => router.push(workspaceOf(workspaceId).kind === "logistics" ? "/settings/users" : `/${workspaceOf(workspaceId).kind}/settings`)}>
           <UserRound aria-hidden /> User accounts
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={toggle}>
@@ -155,6 +178,10 @@ function AccountMenu() {
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => setResetting(true)}>
           <RotateCcw aria-hidden /> Reset demo data
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => startTransition(() => logout())}>
+          <LogOut aria-hidden /> Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -167,7 +194,10 @@ export function AppHeader() {
   const { theme, toggle } = useTheme();
   const [mobileSearch, setMobileSearch] = useState(false);
   const pathname = usePathname();
-  const trail = crumbs(pathname);
+  const { workspaceId } = useShell();
+  const hydrated = useHydrated();
+  const kind = hydrated ? workspaceOf(workspaceId).kind : "logistics";
+  const trail = crumbs(pathname, kind);
 
   return (
     <header className="fixed top-0 right-0 left-0 z-30 flex h-[60px] items-center gap-2 border-b border-line bg-card px-3 sm:gap-3 sm:px-5 lg:left-[var(--sidebar-w)] lg:h-[var(--header-h)] lg:px-6 lg:transition-[left] lg:duration-200 lg:group-data-[sidebar=collapsed]/shell:left-[var(--sidebar-w-collapsed)]">
@@ -189,7 +219,7 @@ export function AppHeader() {
         </ol>
       </nav>
 
-      <GlobalSearch className="mx-auto hidden w-full max-w-[440px] flex-1 md:block" />
+      {kind === "logistics" ? <GlobalSearch className="mx-auto hidden w-full max-w-[440px] flex-1 md:block" /> : <BizSearch key={kind} kind={kind} className="mx-auto hidden w-full max-w-[440px] flex-1 md:block" />}
       <div className="flex-1 md:hidden" />
 
       <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
@@ -200,14 +230,14 @@ export function AppHeader() {
         <button type="button" onClick={toggle} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} className={cn(tool, "hidden sm:inline-flex")}>
           {theme === "dark" ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}
         </button>
-        <NotificationsMenu />
+        {kind === "logistics" ? <NotificationsMenu /> : <BizNotifications key={kind} kind={kind} />}
         <HelpMenu />
         <AccountMenu />
       </div>
 
       {mobileSearch && (
         <div className="absolute inset-0 flex items-center gap-2 bg-card px-3 md:hidden">
-          <GlobalSearch autoFocus onDone={() => setMobileSearch(false)} className="flex-1" />
+          {kind === "logistics" ? <GlobalSearch autoFocus onDone={() => setMobileSearch(false)} className="flex-1" /> : <BizSearch kind={kind} autoFocus onDone={() => setMobileSearch(false)} className="flex-1" />}
           <button type="button" onClick={() => setMobileSearch(false)} aria-label="Close search" className={tool}>
             <X size={18} aria-hidden />
           </button>

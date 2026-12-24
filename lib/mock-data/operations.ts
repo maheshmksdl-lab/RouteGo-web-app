@@ -4,7 +4,7 @@
  */
 import type { Activity, DayStat, Driver, FieldRep, Operations, Route, RouteStatus, Task, Vehicle } from "@/lib/types";
 import geography from "./geography.json";
-import type { WorkspaceId } from "./workspaces";
+import type { LogisticsId } from "./workspaces";
 
 const DRIVER_NAMES = [
   "Arjun Rao", "Priya Nair", "Imran Sheikh", "Kavya Reddy", "Rahul Verma", "Sneha Iyer", "Vikram Singh", "Divya Menon", "Farhan Ali",
@@ -16,7 +16,7 @@ const CUSTOMERS = [
   "Nova Stationers", "Silverline Hardware", "Urban Threads", "Kite Cafe", "Prime Auto Parts", "Lotus Home Store", "Quick Cart",
 ];
 const MODELS = ["Tata Ace", "Mahindra Bolero Pik-Up", "Ashok Leyland Dost", "Tata Ace EV", "Eicher Pro 2049", "Maruti Super Carry"];
-const PLATES: Record<WorkspaceId, string> = { blr: "KA 01", hyd: "TS 09", maa: "TN 22" };
+const PLATES: Record<LogisticsId, string> = { blr: "KA 01", maa: "TN 22" };
 
 /** Status of the 12 routes: 4 on track, 2 delayed, 3 completed, 3 pending. */
 const STATUSES: RouteStatus[] = ["active", "completed", "active", "delayed", "pending", "completed", "active", "pending", "delayed", "completed", "active", "pending"];
@@ -55,9 +55,9 @@ function buildHistory(rand: () => number, today: DayStat, weekday: number): DayS
   return days;
 }
 
-export function buildOperations(workspaceId: WorkspaceId, weekday: number): Operations {
+export function buildOperations(workspaceId: LogisticsId, weekday: number): Operations {
   const geo = geography[workspaceId];
-  const seed = { blr: 11, hyd: 29, maa: 47 }[workspaceId];
+  const seed = { blr: 11, maa: 47 }[workspaceId];
   const rand = rng(seed * 7919);
   const shift = seed % DRIVER_NAMES.length;
 
@@ -163,7 +163,7 @@ export function buildOperations(workspaceId: WorkspaceId, weekday: number): Oper
     onTimePct: +(100 - (delayed.length / (active.length + delayed.length + done.length)) * 45).toFixed(1),
     avgDurationMin: Math.round(avg((r) => r.durationMin)),
     avgDistanceKm: +avg((r) => r.distanceKm).toFixed(1),
-    efficiencyPct: { blr: 89.4, hyd: 91.2, maa: 87.8 }[workspaceId],
+    efficiencyPct: { blr: 89.4, maa: 87.8 }[workspaceId],
     activeRoutes: active.length + delayed.length,
     activeDrivers: drivers.filter((d) => d.status === "on-route").length,
     totalDrivers: drivers.length,

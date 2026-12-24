@@ -8,7 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useOperations } from "@/hooks/use-operations";
 import { longDate } from "@/lib/format";
-import { CURRENT_USER } from "@/lib/mock-data/workspaces";
+import { CURRENT_USER, workspaceOf } from "@/lib/mock-data/workspaces";
+import { BizDashboard } from "@/components/biz/biz-dashboard";
 import { ROUTE_STATUSES } from "@/lib/route-meta";
 import type { RouteStatus } from "@/lib/types";
 import { DateRangePicker } from "./date-range-picker";
@@ -24,7 +25,7 @@ const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ b
 
 const greeting = (hour: number) => (hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening");
 
-export function DashboardView() {
+function LogisticsDashboard() {
   const hydrated = useHydrated();
   const { workspaceId } = useShell();
   const range = useResolvedRange();
@@ -103,4 +104,13 @@ export function DashboardView() {
       )}
     </div>
   );
+}
+
+/** Each kind of workspace has its own dashboard. */
+export function DashboardView() {
+  const hydrated = useHydrated();
+  const { workspaceId } = useShell();
+  const kind = workspaceOf(workspaceId).kind;
+  if (hydrated && kind !== "logistics") return <BizDashboard key={workspaceId} kind={kind} />;
+  return <LogisticsDashboard />;
 }
