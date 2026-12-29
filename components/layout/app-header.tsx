@@ -171,7 +171,7 @@ function AccountMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => router.push(workspaceOf(workspaceId).kind === "logistics" ? "/settings/users" : `/${workspaceOf(workspaceId).kind}/settings`)}>
-          <UserRound aria-hidden /> User accounts
+          <UserRound aria-hidden /> {workspaceOf(workspaceId).kind === "logistics" ? "User accounts" : "Settings"}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={toggle}>
           {theme === "dark" ? <Sun aria-hidden /> : <Moon aria-hidden />} {theme === "dark" ? "Light theme" : "Dark theme"}

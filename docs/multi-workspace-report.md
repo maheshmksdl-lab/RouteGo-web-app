@@ -54,5 +54,6 @@ Sales Mapping, Route Planner, AI, Lead Generation, Meeting Execution, Field Data
 - Checked in the browser: workspace list and switching, sidebar per workspace, map layers, search and pin details (Field Service), pin details (Field Sales), the filters on both maps, add-record validation and save, record delete, dispatch assignment, global search, notifications list, dark theme, phone menu.
 - Logistics dashboard after switching back: same widgets, no CRM or service content.
 - Sales map filters apply to the pins that carry that value: for example Segment narrows customers and opportunities, and leaves leads and visits visible.
-- Not exercised by hand: every option of every filter, chart tooltips, profile menu, CSV exports and each module's edit form.
+- Also checked on 29 December: the edit form and CSV export of all 22 Field Sales and Field Service tables, a tooltip on each dashboard chart type, and the profile menu.
+- Not exercised by hand: every option of every filter.
 - Screenshots: `docs/screenshots/workspace-logistics.png`, `workspace-field-sales.png`, `workspace-field-service.png`.
